@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Pickup" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Pickup" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="CreatePickupRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BuildingPart" type="tns:BuildingPart" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="CarrierEmails" nillable="true" type="q1:ArrayOfstring" />
+      <xs:element minOccurs="0" name="CarrierId" type="xs:int" />
+      <xs:element minOccurs="0" name="CompanyCloseTime" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LTLData" nillable="true" type="tns:FreightData" />
+      <xs:element minOccurs="0" name="LocationId" type="xs:int" />
+      <xs:element minOccurs="0" name="PackageLocation" type="tns:PackageLocation" />
+      <xs:element minOccurs="0" name="PickupAddress" nillable="true" type="tns:PickupAddress" />
+      <xs:element minOccurs="0" name="PickupDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="PickupDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ReadyTime" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RetrieveBase64StringDocuments" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ShipmentData" nillable="true" type="tns:ShipmentData" />
+      <xs:element minOccurs="0" name="WS_Key" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CreatePickupRequest" nillable="true" type="tns:CreatePickupRequest" />
+  <xs:simpleType name="BuildingPart">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="BUILDING" />
+      <xs:enumeration value="APARTMENT" />
+      <xs:enumeration value="DEPARTMENT" />
+      <xs:enumeration value="FLOOR" />
+      <xs:enumeration value="ROOM" />
+      <xs:enumeration value="SUITE" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="BuildingPart" nillable="true" type="tns:BuildingPart" />
+  <xs:complexType name="FreightData">
+    <xs:sequence>
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="BOLNumbersList" nillable="true" type="q2:ArrayOfstring" />
+      <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PONumbersList" nillable="true" type="q3:ArrayOfstring" />
+      <xs:element xmlns:q4="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ReferencesList" nillable="true" type="q4:ArrayOfstring" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="FreightData" nillable="true" type="tns:FreightData" />
+  <xs:simpleType name="PackageLocation">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NONE" />
+      <xs:enumeration value="FRONT" />
+      <xs:enumeration value="REAR" />
+      <xs:enumeration value="SIDE" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="PackageLocation" nillable="true" type="tns:PackageLocation" />
+  <xs:complexType name="PickupAddress">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Address1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Address2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompanyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsResidential" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PersonName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PostalCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="State" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StreetNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StreetType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Telephone" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PickupAddress" nillable="true" type="tns:PickupAddress" />
+  <xs:complexType name="ShipmentData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DestinationCountry" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FiveTonFlag" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Height" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Length" type="xs:decimal" />
+      <xs:element minOccurs="0" name="LoadingDockAvailable" type="xs:boolean" />
+      <xs:element minOccurs="0" name="MeasurementsType" type="tns:MeasurementsType" />
+      <xs:element minOccurs="0" name="NumberOfPackage" type="xs:int" />
+      <xs:element minOccurs="0" name="NumberOfSkids" type="xs:int" />
+      <xs:element minOccurs="0" name="OverweightIndicator" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ServiceCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceType" type="tns:ServiceType" />
+      <xs:element minOccurs="0" name="ShipmentIsOnSkid" type="xs:boolean" />
+      <xs:element minOccurs="0" name="TotalWeight" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Trailer53Accessible" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Width" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ShipmentData" nillable="true" type="tns:ShipmentData" />
+  <xs:simpleType name="MeasurementsType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Imperial" />
+      <xs:enumeration value="Metric" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="MeasurementsType" nillable="true" type="tns:MeasurementsType" />
+  <xs:simpleType name="ServiceType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Express" />
+      <xs:enumeration value="Ground" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ServiceType" nillable="true" type="tns:ServiceType" />
+  <xs:complexType name="CancelPickupRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CancelPickupRequestType" type="tns:CancelPickupRequestType" />
+      <xs:element minOccurs="0" name="CarrierId" type="xs:int" />
+      <xs:element minOccurs="0" name="PickupCarrierNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PickupId" type="xs:int" />
+      <xs:element minOccurs="0" name="WS_Key" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CancelPickupRequest" nillable="true" type="tns:CancelPickupRequest" />
+  <xs:simpleType name="CancelPickupRequestType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ByPickupId" />
+      <xs:enumeration value="ByCarrierAndPickupNumber" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CancelPickupRequestType" nillable="true" type="tns:CancelPickupRequestType" />
+</xs:schema>

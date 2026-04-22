@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Shipments" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Shipments" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Tracking" />
+  <xs:complexType name="UpdateShipmentContainerResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CarrierID" type="xs:int" />
+      <xs:element minOccurs="0" name="CarrierName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SuccessfullyUpdated" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UpdateShipmentContainerResponse" nillable="true" type="tns:UpdateShipmentContainerResponse" />
+  <xs:complexType name="ImportShipmentResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ImportShipmentResponse" nillable="true" type="tns:ImportShipmentResponse" />
+  <xs:complexType name="GetShipmentsTrackingStatusResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShipmentsList" nillable="true" type="tns:ArrayOfShipmentSummaryStatus" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetShipmentsTrackingStatusResponse" nillable="true" type="tns:GetShipmentsTrackingStatusResponse" />
+  <xs:complexType name="ArrayOfShipmentSummaryStatus">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ShipmentSummaryStatus" nillable="true" type="tns:ShipmentSummaryStatus" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfShipmentSummaryStatus" nillable="true" type="tns:ArrayOfShipmentSummaryStatus" />
+  <xs:complexType name="ShipmentSummaryStatus">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="LabelGenerationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MasterTrackingNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OrderNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PackagesTrackingStatus" nillable="true" type="tns:ArrayOfPackageSummaryStatus" />
+      <xs:element minOccurs="0" name="ShipmentID" type="xs:int" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Tracking" minOccurs="0" name="TrackingStatus" nillable="true" type="q1:TrackingStatusType" />
+      <xs:element minOccurs="0" name="TrackingStatusDateTime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TrackingStatusDescription" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ShipmentSummaryStatus" nillable="true" type="tns:ShipmentSummaryStatus" />
+  <xs:complexType name="ArrayOfPackageSummaryStatus">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PackageSummaryStatus" nillable="true" type="tns:PackageSummaryStatus" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPackageSummaryStatus" nillable="true" type="tns:ArrayOfPackageSummaryStatus" />
+  <xs:complexType name="PackageSummaryStatus">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="TrackingNumber" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Tracking" minOccurs="0" name="TrackingStatus" nillable="true" type="q2:TrackingStatusType" />
+      <xs:element minOccurs="0" name="TrackingStatusDateTime" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TrackingStatusDescription" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PackageSummaryStatus" nillable="true" type="tns:PackageSummaryStatus" />
+</xs:schema>

@@ -1,0 +1,168 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Lists" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Lists" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="GetCountriesResponse">
+    <xs:sequence>
+      <xs:element name="Countries" nillable="true" type="tns:ArrayOfCountry" />
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetCountriesResponse" nillable="true" type="tns:GetCountriesResponse" />
+  <xs:complexType name="ArrayOfCountry">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Country" nillable="true" type="tns:Country" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCountry" nillable="true" type="tns:ArrayOfCountry" />
+  <xs:complexType name="Country">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatesProvincesList" nillable="true" type="tns:ArrayOfStateProvince" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Country" nillable="true" type="tns:Country" />
+  <xs:complexType name="ArrayOfStateProvince">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="StateProvince" nillable="true" type="tns:StateProvince" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfStateProvince" nillable="true" type="tns:ArrayOfStateProvince" />
+  <xs:complexType name="StateProvince">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="StateProvince" nillable="true" type="tns:StateProvince" />
+  <xs:complexType name="GetDepartmentsResponse">
+    <xs:sequence>
+      <xs:element name="DepartmentsList" nillable="true" type="tns:ArrayOfDepartment" />
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetDepartmentsResponse" nillable="true" type="tns:GetDepartmentsResponse" />
+  <xs:complexType name="ArrayOfDepartment">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Department" nillable="true" type="tns:Department" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDepartment" nillable="true" type="tns:ArrayOfDepartment" />
+  <xs:complexType name="Department">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Department" nillable="true" type="tns:Department" />
+  <xs:complexType name="AddDepartmentsResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AddDepartmentsResponse" nillable="true" type="tns:AddDepartmentsResponse" />
+  <xs:complexType name="DeleteDepartmentsResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DeleteDepartmentsResponse" nillable="true" type="tns:DeleteDepartmentsResponse" />
+  <xs:complexType name="GetGLDepartmentsResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element name="GLDepartmentsList" nillable="true" type="tns:ArrayOfGLDepartment" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetGLDepartmentsResponse" nillable="true" type="tns:GetGLDepartmentsResponse" />
+  <xs:complexType name="ArrayOfGLDepartment">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GLDepartment" nillable="true" type="tns:GLDepartment" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGLDepartment" nillable="true" type="tns:ArrayOfGLDepartment" />
+  <xs:complexType name="GLDepartment">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DepartmentName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="GLDepartmentStoresList" nillable="true" type="tns:ArrayOfGLDepartment_Store" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GLDepartment" nillable="true" type="tns:GLDepartment" />
+  <xs:complexType name="ArrayOfGLDepartment_Store">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GLDepartment_Store" nillable="true" type="tns:GLDepartment_Store" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGLDepartment_Store" nillable="true" type="tns:ArrayOfGLDepartment_Store" />
+  <xs:complexType name="GLDepartment_Store">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ApprovalGroupID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="GLCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Store3" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Store4" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Store5" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StoreName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GLDepartment_Store" nillable="true" type="tns:GLDepartment_Store" />
+  <xs:complexType name="AddGLDepartmentsResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AddGLDepartmentsResponse" nillable="true" type="tns:AddGLDepartmentsResponse" />
+  <xs:complexType name="DeleteGLDepartmentsResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DeleteGLDepartmentsResponse" nillable="true" type="tns:DeleteGLDepartmentsResponse" />
+  <xs:complexType name="AddCommodityResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AddCommodityResponse" nillable="true" type="tns:AddCommodityResponse" />
+  <xs:complexType name="DeleteCommodityResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DeleteCommodityResponse" nillable="true" type="tns:DeleteCommodityResponse" />
+  <xs:complexType name="DeleteCommoditiesResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DeleteCommoditiesResponse" nillable="true" type="tns:DeleteCommoditiesResponse" />
+  <xs:complexType name="AddOrUpdateBoxDimensionResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AddOrUpdateBoxDimensionResponse" nillable="true" type="tns:AddOrUpdateBoxDimensionResponse" />
+  <xs:complexType name="DeleteBoxDimensionResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DeleteBoxDimensionResponse" nillable="true" type="tns:DeleteBoxDimensionResponse" />
+  <xs:complexType name="DeleteAllBoxDimensionsResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DeleteAllBoxDimensionsResponse" nillable="true" type="tns:DeleteAllBoxDimensionsResponse" />
+</xs:schema>

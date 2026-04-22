@@ -1,0 +1,950 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://ship.2ship.com/soap.svc/ws" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" targetNamespace="http://ship.2ship.com/soap.svc/ws" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://ship.2ship.com/soap.svc/ws/Imports">
+      <xsd:import namespace="http://ship.2ship.com/soap.svc/ws" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Authentication" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Rate" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Common" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Rate" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Lockers" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Carrier" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Carrier" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Ship" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Ship" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Location" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Hold" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Hold" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Edit" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Edit" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Tracking" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Tracking" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Inbound" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.ConsolidationUnit" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.ConsolidationUnit" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.ClientDetails" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.ClientDetails" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.UserDetails" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.UserDetails" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Pickup" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Pickup" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Close" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Close" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.OrderAggregation" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.OrderAggregation" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.OPS" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.OPS" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Lists" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Lists" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Shipments" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Shipments" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Lockers" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Internal.Requests" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Return" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Return" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.AddressBook" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.AddressBook" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="I2ShipService_Authenticate_InputMessage">
+    <wsdl:part name="parameters" element="tns:Authenticate" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_Authenticate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AuthenticateResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_Authenticate_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q1="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q1:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetAuthentications_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAuthentications" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetAuthentications_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAuthenticationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetAuthentications_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q2="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q2:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_RateAllCarriers_InputMessage">
+    <wsdl:part name="parameters" element="tns:RateAllCarriers" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_RateAllCarriers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RateAllCarriersResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_RateAllCarriers_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q3="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q3:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_RateSummaryAllCarriers_InputMessage">
+    <wsdl:part name="parameters" element="tns:RateSummaryAllCarriers" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_RateSummaryAllCarriers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RateSummaryAllCarriersResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_RateSummaryAllCarriers_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q4="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q4:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetCarriers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCarriers" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetCarriers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCarriersResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetCarriers_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q5="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q5:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_Ship_InputMessage">
+    <wsdl:part name="parameters" element="tns:Ship" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_Ship_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ShipResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_Ship_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q6="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q6:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetServiceGroups_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServiceGroups" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetServiceGroups_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServiceGroupsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetServiceGroups_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q7="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q7:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetCarrierInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCarrierInfo" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetCarrierInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCarrierInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetCarrierInfo_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q8="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q8:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetAllLocations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllLocations" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetAllLocations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllLocationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetAllLocations_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q9:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetShipments_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetShipments" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetShipments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetShipmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetShipments_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q10="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q10:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetDeletedShipments_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDeletedShipments" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetDeletedShipments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDeletedShipmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetDeletedShipments_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q11="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q11:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_Hold_InputMessage">
+    <wsdl:part name="parameters" element="tns:Hold" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_Hold_OutputMessage">
+    <wsdl:part name="parameters" element="tns:HoldResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_Hold_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q12="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q12:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetEditURL_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEditURL" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetEditURL_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEditURLResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetEditURL_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q13="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q13:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_Tracking_InputMessage">
+    <wsdl:part name="parameters" element="tns:Tracking" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_Tracking_OutputMessage">
+    <wsdl:part name="parameters" element="tns:TrackingResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_Tracking_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q14="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q14:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddInboundShipment_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddInboundShipment" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddInboundShipment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddInboundShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddInboundShipment_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q15="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q15:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteShipment_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteShipment" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteShipment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteShipment_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q16="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q16:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetAllOpenedConsolidationUnits_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllOpenedConsolidationUnits" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetAllOpenedConsolidationUnits_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAllOpenedConsolidationUnitsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetAllOpenedConsolidationUnits_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q17="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q17:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_CreateConsolidationUnit_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateConsolidationUnit" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_CreateConsolidationUnit_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateConsolidationUnitResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_CreateConsolidationUnit_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q18="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q18:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetConsolidationUnitShipment_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetConsolidationUnitShipment" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetConsolidationUnitShipment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetConsolidationUnitShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetConsolidationUnitShipment_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q19="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q19:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetClientDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetClientDetails" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetClientDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetClientDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetClientDetails_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q20="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q20:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetUserDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserDetails" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetUserDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetUserDetails_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q21="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q21:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetChanges_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetChanges" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetChanges_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetChangesResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetChanges_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q22="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q22:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetChangesV1_1_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetChangesV1_1" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetChangesV1_1_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetChangesV1_1Response" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetChangesV1_1_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q23="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q23:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetChangesV2_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetChangesV2" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetChangesV2_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetChangesV2Response" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetChangesV2_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q24="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q24:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetChangesV2_1_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetChangesV2_1" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetChangesV2_1_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetChangesV2_1Response" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetChangesV2_1_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q25="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q25:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetChangedShipmentsByIds_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetChangedShipmentsByIds" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetChangedShipmentsByIds_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetChangedShipmentsByIdsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetChangedShipmentsByIds_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q26="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q26:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteOnHoldOrder_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteOnHoldOrder" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteOnHoldOrder_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteOnHoldOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteOnHoldOrder_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q27="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q27:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetConsolidationUnitSkidsCount_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetConsolidationUnitSkidsCount" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetConsolidationUnitSkidsCount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetConsolidationUnitSkidsCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetConsolidationUnitSkidsCount_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q28="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q28:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_IncreaseConsolidationUnitSkidsCount_InputMessage">
+    <wsdl:part name="parameters" element="tns:IncreaseConsolidationUnitSkidsCount" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_IncreaseConsolidationUnitSkidsCount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IncreaseConsolidationUnitSkidsCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_IncreaseConsolidationUnitSkidsCount_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q29="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q29:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_CreatePickupRequest_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreatePickupRequest" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_CreatePickupRequest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreatePickupRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_CreatePickupRequest_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q30="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q30:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_CancelPickupRequest_InputMessage">
+    <wsdl:part name="parameters" element="tns:CancelPickupRequest" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_CancelPickupRequest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CancelPickupRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_CancelPickupRequest_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q31="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q31:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_Close_InputMessage">
+    <wsdl:part name="parameters" element="tns:Close" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_Close_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CloseResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_Close_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q32="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q32:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetCloseManifests_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloseManifests" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetCloseManifests_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCloseManifestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetCloseManifests_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q33="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q33:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AggregateOrders_InputMessage">
+    <wsdl:part name="parameters" element="tns:AggregateOrders" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AggregateOrders_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AggregateOrdersResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AggregateOrders_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q34="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q34:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_ShipOnHoldOrder_InputMessage">
+    <wsdl:part name="parameters" element="tns:ShipOnHoldOrder" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_ShipOnHoldOrder_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ShipOnHoldOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_ShipOnHoldOrder_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q35="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q35:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetOrdersStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrdersStatus" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetOrdersStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrdersStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetOrdersStatus_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q36="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q36:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddInternalPickupScan_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddInternalPickupScan" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddInternalPickupScan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddInternalPickupScanResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddInternalPickupScan_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q37="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q37:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetCountries_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCountries" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetCountries_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCountriesResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetCountries_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q38="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q38:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetDepartments_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDepartments" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetDepartments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDepartmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetDepartments_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q39="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q39:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddDepartments_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddDepartments" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddDepartments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddDepartmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddDepartments_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q40="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q40:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteDepartments_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteDepartments" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteDepartments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteDepartmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteDepartments_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q41="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q41:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetGLDepartments_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetGLDepartments" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetGLDepartments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetGLDepartmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetGLDepartments_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q42="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q42:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddGLDepartments_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddGLDepartments" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddGLDepartments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddGLDepartmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddGLDepartments_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q43="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q43:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteGLDepartments_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteGLDepartments" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteGLDepartments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteGLDepartmentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteGLDepartments_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q44="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q44:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetOrderDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderDetails" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetOrderDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetOrderDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetOrderDetails_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q45="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q45:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteOrdersInAggregation_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteOrdersInAggregation" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteOrdersInAggregation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteOrdersInAggregationResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteOrdersInAggregation_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q46="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q46:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_UpdateShipmentContainer_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateShipmentContainer" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_UpdateShipmentContainer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateShipmentContainerResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_UpdateShipmentContainer_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q47="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q47:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_ShipConsolidationUnit_InputMessage">
+    <wsdl:part name="parameters" element="tns:ShipConsolidationUnit" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_ShipConsolidationUnit_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ShipConsolidationUnitResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_ShipConsolidationUnit_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q48="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q48:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_ListOnHoldOrders_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListOnHoldOrders" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_ListOnHoldOrders_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListOnHoldOrdersResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_ListOnHoldOrders_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q49="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q49:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_UpdateTracking_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateTracking" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_UpdateTracking_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateTrackingResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_UpdateTracking_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q50="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q50:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetLockersAndLocations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLockersAndLocations" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetLockersAndLocations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLockersAndLocationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetLockersAndLocations_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q51="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q51:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddOrUpdateCommodity_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddOrUpdateCommodity" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddOrUpdateCommodity_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddOrUpdateCommodityResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddOrUpdateCommodity_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q52="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q52:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteCommodity_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteCommodity" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteCommodity_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteCommodityResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteCommodity_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q53="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q53:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteAllCommodities_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteAllCommodities" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteAllCommodities_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteAllCommoditiesResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteAllCommodities_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q54="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q54:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_UpdateOrder_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateOrder" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_UpdateOrder_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_UpdateOrder_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q55="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q55:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_UploadOrderDocuments_InputMessage">
+    <wsdl:part name="parameters" element="tns:UploadOrderDocuments" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_UploadOrderDocuments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UploadOrderDocumentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_UploadOrderDocuments_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q56="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q56:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_ImportShipment_InputMessage">
+    <wsdl:part name="parameters" element="tns:ImportShipment" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_ImportShipment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ImportShipmentResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_ImportShipment_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q57="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q57:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_CreateClientUser_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateClientUser" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_CreateClientUser_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateClientUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_CreateClientUser_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q58="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q58:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AuthorizeReturn_InputMessage">
+    <wsdl:part name="parameters" element="tns:AuthorizeReturn" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AuthorizeReturn_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AuthorizeReturnResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AuthorizeReturn_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q59="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q59:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddOrUpdateRecipients_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddOrUpdateRecipients" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddOrUpdateRecipients_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddOrUpdateRecipientsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddOrUpdateRecipients_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q60="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q60:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetShipmentsTrackingStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetShipmentsTrackingStatus" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetShipmentsTrackingStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetShipmentsTrackingStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_GetShipmentsTrackingStatus_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q61="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q61:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddOrUpdateBoxDimension_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddOrUpdateBoxDimension" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddOrUpdateBoxDimension_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddOrUpdateBoxDimensionResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_AddOrUpdateBoxDimension_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q62="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q62:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteBoxDimension_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteBoxDimension" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteBoxDimension_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteBoxDimensionResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteBoxDimension_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q63="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q63:Messages" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteAllBoxDimensions_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteAllBoxDimensions" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteAllBoxDimensions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteAllBoxDimensionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="I2ShipService_DeleteAllBoxDimensions_MessagesFault_FaultMessage">
+    <wsdl:part xmlns:q64="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Exceptions" name="detail" element="q64:Messages" />
+  </wsdl:message>
+  <wsdl:portType name="I2ShipService">
+    <wsdl:operation name="Authenticate">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/Authenticate" message="tns:I2ShipService_Authenticate_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AuthenticateResponse" message="tns:I2ShipService_Authenticate_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AuthenticateMessagesFault" name="MessagesFault" message="tns:I2ShipService_Authenticate_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAuthentications">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetAuthentications" message="tns:I2ShipService_GetAuthentications_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetAuthenticationsResponse" message="tns:I2ShipService_GetAuthentications_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetAuthenticationsMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetAuthentications_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RateAllCarriers">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/RateAllCarriers" message="tns:I2ShipService_RateAllCarriers_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/RateAllCarriersResponse" message="tns:I2ShipService_RateAllCarriers_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/RateAllCarriersMessagesFault" name="MessagesFault" message="tns:I2ShipService_RateAllCarriers_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RateSummaryAllCarriers">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/RateSummaryAllCarriers" message="tns:I2ShipService_RateSummaryAllCarriers_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/RateSummaryAllCarriersResponse" message="tns:I2ShipService_RateSummaryAllCarriers_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/RateSummaryAllCarriersMessagesFault" name="MessagesFault" message="tns:I2ShipService_RateSummaryAllCarriers_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCarriers">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetCarriers" message="tns:I2ShipService_GetCarriers_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetCarriersResponse" message="tns:I2ShipService_GetCarriers_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetCarriersMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetCarriers_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Ship">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/Ship" message="tns:I2ShipService_Ship_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/ShipResponse" message="tns:I2ShipService_Ship_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/ShipMessagesFault" name="MessagesFault" message="tns:I2ShipService_Ship_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceGroups">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetServiceGroups" message="tns:I2ShipService_GetServiceGroups_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetServiceGroupsResponse" message="tns:I2ShipService_GetServiceGroups_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetServiceGroupsMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetServiceGroups_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCarrierInfo">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetCarrierInfo" message="tns:I2ShipService_GetCarrierInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetCarrierInfoResponse" message="tns:I2ShipService_GetCarrierInfo_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetCarrierInfoMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetCarrierInfo_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllLocations">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetAllLocations" message="tns:I2ShipService_GetAllLocations_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetAllLocationsResponse" message="tns:I2ShipService_GetAllLocations_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetAllLocationsMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetAllLocations_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetShipments">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetShipments" message="tns:I2ShipService_GetShipments_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetShipmentsResponse" message="tns:I2ShipService_GetShipments_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetShipmentsMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetShipments_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDeletedShipments">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetDeletedShipments" message="tns:I2ShipService_GetDeletedShipments_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetDeletedShipmentsResponse" message="tns:I2ShipService_GetDeletedShipments_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetDeletedShipmentsMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetDeletedShipments_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Hold">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/Hold" message="tns:I2ShipService_Hold_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/HoldResponse" message="tns:I2ShipService_Hold_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/HoldMessagesFault" name="MessagesFault" message="tns:I2ShipService_Hold_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEditURL">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetEditURL" message="tns:I2ShipService_GetEditURL_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetEditURLResponse" message="tns:I2ShipService_GetEditURL_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetEditURLMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetEditURL_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Tracking">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/Tracking" message="tns:I2ShipService_Tracking_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/TrackingResponse" message="tns:I2ShipService_Tracking_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/TrackingMessagesFault" name="MessagesFault" message="tns:I2ShipService_Tracking_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddInboundShipment">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddInboundShipment" message="tns:I2ShipService_AddInboundShipment_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddInboundShipmentResponse" message="tns:I2ShipService_AddInboundShipment_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddInboundShipmentMessagesFault" name="MessagesFault" message="tns:I2ShipService_AddInboundShipment_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteShipment">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteShipment" message="tns:I2ShipService_DeleteShipment_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteShipmentResponse" message="tns:I2ShipService_DeleteShipment_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteShipmentMessagesFault" name="MessagesFault" message="tns:I2ShipService_DeleteShipment_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllOpenedConsolidationUnits">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetAllOpenedConsolidationUnits" message="tns:I2ShipService_GetAllOpenedConsolidationUnits_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetAllOpenedConsolidationUnitsResponse" message="tns:I2ShipService_GetAllOpenedConsolidationUnits_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetAllOpenedConsolidationUnitsMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetAllOpenedConsolidationUnits_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateConsolidationUnit">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/CreateConsolidationUnit" message="tns:I2ShipService_CreateConsolidationUnit_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/CreateConsolidationUnitResponse" message="tns:I2ShipService_CreateConsolidationUnit_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/CreateConsolidationUnitMessagesFault" name="MessagesFault" message="tns:I2ShipService_CreateConsolidationUnit_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetConsolidationUnitShipment">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetConsolidationUnitShipment" message="tns:I2ShipService_GetConsolidationUnitShipment_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetConsolidationUnitShipmentResponse" message="tns:I2ShipService_GetConsolidationUnitShipment_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetConsolidationUnitShipmentMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetConsolidationUnitShipment_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetClientDetails">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetClientDetails" message="tns:I2ShipService_GetClientDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetClientDetailsResponse" message="tns:I2ShipService_GetClientDetails_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetClientDetailsMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetClientDetails_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserDetails">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetUserDetails" message="tns:I2ShipService_GetUserDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetUserDetailsResponse" message="tns:I2ShipService_GetUserDetails_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetUserDetailsMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetUserDetails_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetChanges">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChanges" message="tns:I2ShipService_GetChanges_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangesResponse" message="tns:I2ShipService_GetChanges_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangesMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetChanges_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetChangesV1_1">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangesV1_1" message="tns:I2ShipService_GetChangesV1_1_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangesV1_1Response" message="tns:I2ShipService_GetChangesV1_1_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangesV1_1MessagesFault" name="MessagesFault" message="tns:I2ShipService_GetChangesV1_1_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetChangesV2">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangesV2" message="tns:I2ShipService_GetChangesV2_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangesV2Response" message="tns:I2ShipService_GetChangesV2_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangesV2MessagesFault" name="MessagesFault" message="tns:I2ShipService_GetChangesV2_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetChangesV2_1">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangesV2_1" message="tns:I2ShipService_GetChangesV2_1_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangesV2_1Response" message="tns:I2ShipService_GetChangesV2_1_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangesV2_1MessagesFault" name="MessagesFault" message="tns:I2ShipService_GetChangesV2_1_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetChangedShipmentsByIds">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangedShipmentsByIds" message="tns:I2ShipService_GetChangedShipmentsByIds_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangedShipmentsByIdsResponse" message="tns:I2ShipService_GetChangedShipmentsByIds_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangedShipmentsByIdsMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetChangedShipmentsByIds_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteOnHoldOrder">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteOnHoldOrder" message="tns:I2ShipService_DeleteOnHoldOrder_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteOnHoldOrderResponse" message="tns:I2ShipService_DeleteOnHoldOrder_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteOnHoldOrderMessagesFault" name="MessagesFault" message="tns:I2ShipService_DeleteOnHoldOrder_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetConsolidationUnitSkidsCount">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetConsolidationUnitSkidsCount" message="tns:I2ShipService_GetConsolidationUnitSkidsCount_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetConsolidationUnitSkidsCountResponse" message="tns:I2ShipService_GetConsolidationUnitSkidsCount_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetConsolidationUnitSkidsCountMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetConsolidationUnitSkidsCount_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IncreaseConsolidationUnitSkidsCount">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/IncreaseConsolidationUnitSkidsCount" message="tns:I2ShipService_IncreaseConsolidationUnitSkidsCount_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/IncreaseConsolidationUnitSkidsCountResponse" message="tns:I2ShipService_IncreaseConsolidationUnitSkidsCount_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/IncreaseConsolidationUnitSkidsCountMessagesFault" name="MessagesFault" message="tns:I2ShipService_IncreaseConsolidationUnitSkidsCount_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreatePickupRequest">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/CreatePickupRequest" message="tns:I2ShipService_CreatePickupRequest_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/CreatePickupRequestResponse" message="tns:I2ShipService_CreatePickupRequest_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/CreatePickupRequestMessagesFault" name="MessagesFault" message="tns:I2ShipService_CreatePickupRequest_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CancelPickupRequest">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/CancelPickupRequest" message="tns:I2ShipService_CancelPickupRequest_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/CancelPickupRequestResponse" message="tns:I2ShipService_CancelPickupRequest_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/CancelPickupRequestMessagesFault" name="MessagesFault" message="tns:I2ShipService_CancelPickupRequest_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Close">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/Close" message="tns:I2ShipService_Close_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/CloseResponse" message="tns:I2ShipService_Close_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/CloseMessagesFault" name="MessagesFault" message="tns:I2ShipService_Close_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCloseManifests">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetCloseManifests" message="tns:I2ShipService_GetCloseManifests_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetCloseManifestsResponse" message="tns:I2ShipService_GetCloseManifests_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetCloseManifestsMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetCloseManifests_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AggregateOrders">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AggregateOrders" message="tns:I2ShipService_AggregateOrders_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AggregateOrdersResponse" message="tns:I2ShipService_AggregateOrders_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AggregateOrdersMessagesFault" name="MessagesFault" message="tns:I2ShipService_AggregateOrders_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ShipOnHoldOrder">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/ShipOnHoldOrder" message="tns:I2ShipService_ShipOnHoldOrder_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/ShipOnHoldOrderResponse" message="tns:I2ShipService_ShipOnHoldOrder_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/ShipOnHoldOrderMessagesFault" name="MessagesFault" message="tns:I2ShipService_ShipOnHoldOrder_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOrdersStatus">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetOrdersStatus" message="tns:I2ShipService_GetOrdersStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetOrdersStatusResponse" message="tns:I2ShipService_GetOrdersStatus_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetOrdersStatusMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetOrdersStatus_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddInternalPickupScan">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddInternalPickupScan" message="tns:I2ShipService_AddInternalPickupScan_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddInternalPickupScanResponse" message="tns:I2ShipService_AddInternalPickupScan_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddInternalPickupScanMessagesFault" name="MessagesFault" message="tns:I2ShipService_AddInternalPickupScan_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCountries">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetCountries" message="tns:I2ShipService_GetCountries_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetCountriesResponse" message="tns:I2ShipService_GetCountries_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetCountriesMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetCountries_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDepartments">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetDepartments" message="tns:I2ShipService_GetDepartments_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetDepartmentsResponse" message="tns:I2ShipService_GetDepartments_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetDepartmentsMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetDepartments_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddDepartments">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddDepartments" message="tns:I2ShipService_AddDepartments_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddDepartmentsResponse" message="tns:I2ShipService_AddDepartments_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddDepartmentsMessagesFault" name="MessagesFault" message="tns:I2ShipService_AddDepartments_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDepartments">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteDepartments" message="tns:I2ShipService_DeleteDepartments_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteDepartmentsResponse" message="tns:I2ShipService_DeleteDepartments_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteDepartmentsMessagesFault" name="MessagesFault" message="tns:I2ShipService_DeleteDepartments_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGLDepartments">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetGLDepartments" message="tns:I2ShipService_GetGLDepartments_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetGLDepartmentsResponse" message="tns:I2ShipService_GetGLDepartments_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetGLDepartmentsMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetGLDepartments_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddGLDepartments">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddGLDepartments" message="tns:I2ShipService_AddGLDepartments_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddGLDepartmentsResponse" message="tns:I2ShipService_AddGLDepartments_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddGLDepartmentsMessagesFault" name="MessagesFault" message="tns:I2ShipService_AddGLDepartments_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteGLDepartments">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteGLDepartments" message="tns:I2ShipService_DeleteGLDepartments_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteGLDepartmentsResponse" message="tns:I2ShipService_DeleteGLDepartments_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteGLDepartmentsMessagesFault" name="MessagesFault" message="tns:I2ShipService_DeleteGLDepartments_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderDetails">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetOrderDetails" message="tns:I2ShipService_GetOrderDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetOrderDetailsResponse" message="tns:I2ShipService_GetOrderDetails_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetOrderDetailsMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetOrderDetails_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteOrdersInAggregation">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteOrdersInAggregation" message="tns:I2ShipService_DeleteOrdersInAggregation_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteOrdersInAggregationResponse" message="tns:I2ShipService_DeleteOrdersInAggregation_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteOrdersInAggregationMessagesFault" name="MessagesFault" message="tns:I2ShipService_DeleteOrdersInAggregation_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateShipmentContainer">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/UpdateShipmentContainer" message="tns:I2ShipService_UpdateShipmentContainer_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/UpdateShipmentContainerResponse" message="tns:I2ShipService_UpdateShipmentContainer_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/UpdateShipmentContainerMessagesFault" name="MessagesFault" message="tns:I2ShipService_UpdateShipmentContainer_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ShipConsolidationUnit">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/ShipConsolidationUnit" message="tns:I2ShipService_ShipConsolidationUnit_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/ShipConsolidationUnitResponse" message="tns:I2ShipService_ShipConsolidationUnit_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/ShipConsolidationUnitMessagesFault" name="MessagesFault" message="tns:I2ShipService_ShipConsolidationUnit_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListOnHoldOrders">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/ListOnHoldOrders" message="tns:I2ShipService_ListOnHoldOrders_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/ListOnHoldOrdersResponse" message="tns:I2ShipService_ListOnHoldOrders_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/ListOnHoldOrdersMessagesFault" name="MessagesFault" message="tns:I2ShipService_ListOnHoldOrders_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTracking">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/UpdateTracking" message="tns:I2ShipService_UpdateTracking_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/UpdateTrackingResponse" message="tns:I2ShipService_UpdateTracking_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/UpdateTrackingMessagesFault" name="MessagesFault" message="tns:I2ShipService_UpdateTracking_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLockersAndLocations">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetLockersAndLocations" message="tns:I2ShipService_GetLockersAndLocations_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetLockersAndLocationsResponse" message="tns:I2ShipService_GetLockersAndLocations_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetLockersAndLocationsMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetLockersAndLocations_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddOrUpdateCommodity">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddOrUpdateCommodity" message="tns:I2ShipService_AddOrUpdateCommodity_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddOrUpdateCommodityResponse" message="tns:I2ShipService_AddOrUpdateCommodity_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddOrUpdateCommodityMessagesFault" name="MessagesFault" message="tns:I2ShipService_AddOrUpdateCommodity_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCommodity">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteCommodity" message="tns:I2ShipService_DeleteCommodity_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteCommodityResponse" message="tns:I2ShipService_DeleteCommodity_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteCommodityMessagesFault" name="MessagesFault" message="tns:I2ShipService_DeleteCommodity_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAllCommodities">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteAllCommodities" message="tns:I2ShipService_DeleteAllCommodities_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteAllCommoditiesResponse" message="tns:I2ShipService_DeleteAllCommodities_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteAllCommoditiesMessagesFault" name="MessagesFault" message="tns:I2ShipService_DeleteAllCommodities_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateOrder">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/UpdateOrder" message="tns:I2ShipService_UpdateOrder_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/UpdateOrderResponse" message="tns:I2ShipService_UpdateOrder_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/UpdateOrderMessagesFault" name="MessagesFault" message="tns:I2ShipService_UpdateOrder_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UploadOrderDocuments">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/UploadOrderDocuments" message="tns:I2ShipService_UploadOrderDocuments_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/UploadOrderDocumentsResponse" message="tns:I2ShipService_UploadOrderDocuments_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/UploadOrderDocumentsMessagesFault" name="MessagesFault" message="tns:I2ShipService_UploadOrderDocuments_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ImportShipment">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/ImportShipment" message="tns:I2ShipService_ImportShipment_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/ImportShipmentResponse" message="tns:I2ShipService_ImportShipment_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/ImportShipmentMessagesFault" name="MessagesFault" message="tns:I2ShipService_ImportShipment_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateClientUser">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/CreateClientUser" message="tns:I2ShipService_CreateClientUser_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/CreateClientUserResponse" message="tns:I2ShipService_CreateClientUser_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/CreateClientUserMessagesFault" name="MessagesFault" message="tns:I2ShipService_CreateClientUser_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AuthorizeReturn">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AuthorizeReturn" message="tns:I2ShipService_AuthorizeReturn_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AuthorizeReturnResponse" message="tns:I2ShipService_AuthorizeReturn_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AuthorizeReturnMessagesFault" name="MessagesFault" message="tns:I2ShipService_AuthorizeReturn_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddOrUpdateRecipients">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddOrUpdateRecipients" message="tns:I2ShipService_AddOrUpdateRecipients_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddOrUpdateRecipientsResponse" message="tns:I2ShipService_AddOrUpdateRecipients_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddOrUpdateRecipientsMessagesFault" name="MessagesFault" message="tns:I2ShipService_AddOrUpdateRecipients_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetShipmentsTrackingStatus">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetShipmentsTrackingStatus" message="tns:I2ShipService_GetShipmentsTrackingStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetShipmentsTrackingStatusResponse" message="tns:I2ShipService_GetShipmentsTrackingStatus_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetShipmentsTrackingStatusMessagesFault" name="MessagesFault" message="tns:I2ShipService_GetShipmentsTrackingStatus_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddOrUpdateBoxDimension">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddOrUpdateBoxDimension" message="tns:I2ShipService_AddOrUpdateBoxDimension_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddOrUpdateBoxDimensionResponse" message="tns:I2ShipService_AddOrUpdateBoxDimension_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddOrUpdateBoxDimensionMessagesFault" name="MessagesFault" message="tns:I2ShipService_AddOrUpdateBoxDimension_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteBoxDimension">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteBoxDimension" message="tns:I2ShipService_DeleteBoxDimension_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteBoxDimensionResponse" message="tns:I2ShipService_DeleteBoxDimension_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteBoxDimensionMessagesFault" name="MessagesFault" message="tns:I2ShipService_DeleteBoxDimension_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAllBoxDimensions">
+      <wsdl:input wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteAllBoxDimensions" message="tns:I2ShipService_DeleteAllBoxDimensions_InputMessage" />
+      <wsdl:output wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteAllBoxDimensionsResponse" message="tns:I2ShipService_DeleteAllBoxDimensions_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteAllBoxDimensionsMessagesFault" name="MessagesFault" message="tns:I2ShipService_DeleteAllBoxDimensions_MessagesFault_FaultMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

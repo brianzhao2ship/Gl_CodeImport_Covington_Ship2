@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Lockers" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Lockers" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="GetLockersAndLocationsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AddressPoint" nillable="true" type="tns:AddressPoint" />
+      <xs:element minOccurs="0" name="CarrierId" type="xs:int" />
+      <xs:element minOccurs="0" name="GetCarrierLocations" type="xs:boolean" />
+      <xs:element minOccurs="0" name="GetLockers" type="xs:boolean" />
+      <xs:element minOccurs="0" name="GetRetailLocations" type="xs:boolean" />
+      <xs:element minOccurs="0" name="LocationsType" type="tns:LocationsType" />
+      <xs:element minOccurs="0" name="MaxDistanceToLockerInKM" type="xs:decimal" />
+      <xs:element minOccurs="0" name="MaxNumberOfPlacesReturned" type="xs:int" />
+      <xs:element name="WS_Key" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetLockersAndLocationsRequest" nillable="true" type="tns:GetLockersAndLocationsRequest" />
+  <xs:complexType name="AddressPoint">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Address1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PostalCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="State" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AddressPoint" nillable="true" type="tns:AddressPoint" />
+  <xs:simpleType name="LocationsType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ShipTo" />
+      <xs:enumeration value="ShipFrom" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="LocationsType" nillable="true" type="tns:LocationsType" />
+</xs:schema>

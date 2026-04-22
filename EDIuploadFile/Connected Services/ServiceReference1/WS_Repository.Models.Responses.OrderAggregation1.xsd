@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.OrderAggregation" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.OrderAggregation" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="AggregationResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AggregationDetails" nillable="true" type="tns:AggregationDetails" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Status" type="tns:AggregationStatus" />
+      <xs:element minOccurs="0" name="TaskGuid" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AggregationResponse" nillable="true" type="tns:AggregationResponse" />
+  <xs:complexType name="AggregationDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AggregationGroups" nillable="true" type="tns:ArrayOfAggregationGroup" />
+      <xs:element minOccurs="0" name="NonAggregatedOrders" nillable="true" type="tns:ArrayOfNonAggregatedOrder" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AggregationDetails" nillable="true" type="tns:AggregationDetails" />
+  <xs:complexType name="ArrayOfAggregationGroup">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AggregationGroup" nillable="true" type="tns:AggregationGroup" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAggregationGroup" nillable="true" type="tns:ArrayOfAggregationGroup" />
+  <xs:complexType name="AggregationGroup">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AggregatedGroupOrders" nillable="true" type="tns:ArrayOfAggregatedGroupOrder" />
+      <xs:element minOccurs="0" name="AggregationKey" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RateService" nillable="true" type="tns:AggreationGroupRateService" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AggregationGroup" nillable="true" type="tns:AggregationGroup" />
+  <xs:complexType name="ArrayOfAggregatedGroupOrder">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AggregatedGroupOrder" nillable="true" type="tns:AggregatedGroupOrder" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfAggregatedGroupOrder" nillable="true" type="tns:ArrayOfAggregatedGroupOrder" />
+  <xs:complexType name="AggregatedGroupOrder">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="HoldShipmentId" type="xs:int" />
+      <xs:element minOccurs="0" name="OrderNumber" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AggregatedGroupOrder" nillable="true" type="tns:AggregatedGroupOrder" />
+  <xs:complexType name="AggreationGroupRateService">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CarrierId" type="xs:int" />
+      <xs:element minOccurs="0" name="CarrierName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CarrierType" type="tns:Aggregation_CarrierType" />
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HaveRate" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ServiceCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TotalClientPrice" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalCustomerPrice" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AggreationGroupRateService" nillable="true" type="tns:AggreationGroupRateService" />
+  <xs:simpleType name="Aggregation_CarrierType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="SmallPack" />
+      <xs:enumeration value="LTL" />
+      <xs:enumeration value="SD" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="Aggregation_CarrierType" nillable="true" type="tns:Aggregation_CarrierType" />
+  <xs:complexType name="ArrayOfNonAggregatedOrder">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="NonAggregatedOrder" nillable="true" type="tns:NonAggregatedOrder" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfNonAggregatedOrder" nillable="true" type="tns:ArrayOfNonAggregatedOrder" />
+  <xs:complexType name="NonAggregatedOrder">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="HoldShipmentId" type="xs:int" />
+      <xs:element minOccurs="0" name="OrderNumber" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NonAggregatedOrder" nillable="true" type="tns:NonAggregatedOrder" />
+  <xs:simpleType name="AggregationStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Succeeded" />
+      <xs:enumeration value="SucceededAndRatingStarted" />
+      <xs:enumeration value="Failed" />
+      <xs:enumeration value="RateSucceeded" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="AggregationStatus" nillable="true" type="tns:AggregationStatus" />
+  <xs:complexType name="DeleteOrdersInAggregationResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DeleteOrdersInAggregationResponse" nillable="true" type="tns:DeleteOrdersInAggregationResponse" />
+</xs:schema>

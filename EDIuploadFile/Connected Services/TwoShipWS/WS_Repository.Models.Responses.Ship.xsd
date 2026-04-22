@@ -1,0 +1,387 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Ship" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Ship" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Rate" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Ship" />
+  <xs:complexType name="CarrierShipResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AirwayBillNumber" nillable="true" type="xs:string" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Rate" minOccurs="0" name="Carrier" nillable="true" type="q1:Carrier" />
+      <xs:element minOccurs="0" name="ClientId" type="xs:int" />
+      <xs:element minOccurs="0" name="CloseAggregationId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DestinationHubCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExchangeRate" nillable="true" type="tns:ExchangeRate" />
+      <xs:element minOccurs="0" name="InternalNotes" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LocationId" type="xs:int" />
+      <xs:element minOccurs="0" name="LocationName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MycarrierDetails" nillable="true" type="tns:SavedMyCarrierDetails" />
+      <xs:element minOccurs="0" name="OrderNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OriginHubCode" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PackageTrackingNumbers" nillable="true" type="q2:ArrayOfstring" />
+      <xs:element minOccurs="0" name="ProNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="QRCodeImageURL" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="QRCodeValue" nillable="true" type="xs:string" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Rate" minOccurs="0" name="Service" nillable="true" type="q3:RateService" />
+      <xs:element minOccurs="0" name="ShipDocuments" nillable="true" type="tns:ArrayOfShipDocument" />
+      <xs:element minOccurs="0" name="ShipId" type="xs:int" />
+      <xs:element minOccurs="0" name="ShipmentDetails" nillable="true" type="tns:ShipmentDetails" />
+      <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusTimestamp" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TrackingNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TrackingUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserId" type="xs:int" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="WebsiteUrl" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CarrierShipResponse" nillable="true" type="tns:CarrierShipResponse" />
+  <xs:complexType name="ExchangeRate">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ClientTotalExhangedCost" type="xs:decimal" />
+      <xs:element minOccurs="0" name="FromCurrency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ToCurrency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" type="xs:double" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ExchangeRate" nillable="true" type="tns:ExchangeRate" />
+  <xs:complexType name="SavedMyCarrierDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="MyCarrierType" type="tns:SavedMyCarrierType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SavedMyCarrierDetails" nillable="true" type="tns:SavedMyCarrierDetails" />
+  <xs:simpleType name="SavedMyCarrierType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="LTL" />
+      <xs:enumeration value="SameDay" />
+      <xs:enumeration value="SmallPack" />
+      <xs:enumeration value="AirFreight" />
+      <xs:enumeration value="OceanFreight" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="SavedMyCarrierType" nillable="true" type="tns:SavedMyCarrierType" />
+  <xs:complexType name="ArrayOfShipDocument">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ShipDocument" nillable="true" type="tns:ShipDocument" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfShipDocument" nillable="true" type="tns:ArrayOfShipDocument" />
+  <xs:complexType name="ShipDocument">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AutoPrintUrl" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DocumentBase64String" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DocumentName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Encoding" type="tns:EncodingType" />
+      <xs:element minOccurs="0" name="Href" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Size" type="tns:LabelSize" />
+      <xs:element minOccurs="0" name="Type" type="tns:ShipDocumentType" />
+      <xs:element minOccurs="0" name="WarningMessage" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ShipDocument" nillable="true" type="tns:ShipDocument" />
+  <xs:simpleType name="EncodingType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PDF" />
+      <xs:enumeration value="PNG" />
+      <xs:enumeration value="CSV" />
+      <xs:enumeration value="ZPL2" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="EncodingType" nillable="true" type="tns:EncodingType" />
+  <xs:simpleType name="LabelSize">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="FourBySix" />
+      <xs:enumeration value="Letter" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="LabelSize" nillable="true" type="tns:LabelSize" />
+  <xs:simpleType name="ShipDocumentType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Label" />
+      <xs:enumeration value="CommercialInvoice" />
+      <xs:enumeration value="BOL" />
+      <xs:enumeration value="PaymentInvoice" />
+      <xs:enumeration value="ReturnLabel" />
+      <xs:enumeration value="ReturnCommercialInvoice" />
+      <xs:enumeration value="ReturnBOL" />
+      <xs:enumeration value="ReturnQRCode" />
+      <xs:enumeration value="ReturnDropOffLocations" />
+      <xs:enumeration value="APM_Label" />
+      <xs:enumeration value="PickupLabel" />
+      <xs:enumeration value="CertificateOfOriginDocument" />
+      <xs:enumeration value="CustomFormDocument" />
+      <xs:enumeration value="ShipmentProtectionDocument" />
+      <xs:enumeration value="DangerousGoodsDeclaration" />
+      <xs:enumeration value="OtherDocument" />
+      <xs:enumeration value="PieceLabel" />
+      <xs:enumeration value="NAFTA" />
+      <xs:enumeration value="QRCode" />
+      <xs:enumeration value="DropOffLocations" />
+      <xs:enumeration value="OrderInvoice" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ShipDocumentType" nillable="true" type="tns:ShipDocumentType" />
+  <xs:complexType name="ShipmentDetails">
+    <xs:sequence>
+      <xs:element xmlns:q4="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="AggregatedExternalOrderIdentifiers" nillable="true" type="q4:ArrayOfstring" />
+      <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="AggregatedOrderNumbers" nillable="true" type="q5:ArrayOfstring" />
+      <xs:element minOccurs="0" name="AggregationId" nillable="true" type="xs:string" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Ship" minOccurs="0" name="Billing" nillable="true" type="q6:BillingOptions" />
+      <xs:element minOccurs="0" name="ConsolidationUnit" nillable="true" type="tns:ConsolidationUnit_Shipment_Response" />
+      <xs:element minOccurs="0" name="Contents" nillable="true" type="tns:Shipment_Contents" />
+      <xs:element minOccurs="0" name="DepartmentCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DepartmentDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExternalOrderIdentifier" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="GLCategory" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="GLSubCategory" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsReturn" type="xs:boolean" />
+      <xs:element minOccurs="0" name="LabelGenerationDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="OriginalShipmentInfo" nillable="true" type="tns:Shipment_OriginalShipmentInfo" />
+      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Ship" minOccurs="0" name="Packages" nillable="true" type="q7:ArrayOfPackage_Ship" />
+      <xs:element minOccurs="0" name="PickupCarrierLocationCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PickupErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PickupNumber" nillable="true" type="xs:string" />
+      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Ship" minOccurs="0" name="Recipient" nillable="true" type="q8:Contact_Ship" />
+      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Ship" minOccurs="0" name="Sender" nillable="true" type="q9:Contact_Ship" />
+      <xs:element minOccurs="0" name="ShipDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ShipmentPONumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShipmentReference" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShipmentReference2" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ShipmentDetails" nillable="true" type="tns:ShipmentDetails" />
+  <xs:complexType name="ConsolidationUnit_Shipment_Response">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ConsolidationUnitId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ConsolidationUnit_Shipment_Response" nillable="true" type="tns:ConsolidationUnit_Shipment_Response" />
+  <xs:complexType name="Shipment_Contents">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Commodities" nillable="true" type="tns:ArrayOfShip_Commodity" />
+      <xs:element minOccurs="0" name="Documents" nillable="true" type="tns:ArrayOfShip_Document" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Shipment_Contents" nillable="true" type="tns:Shipment_Contents" />
+  <xs:complexType name="ArrayOfShip_Commodity">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Ship_Commodity" nillable="true" type="tns:Ship_Commodity" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfShip_Commodity" nillable="true" type="tns:ArrayOfShip_Commodity" />
+  <xs:complexType name="Ship_Commodity">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccessionNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DangerousGoodsInfo" nillable="true" type="tns:DangerousGoods_ShipResp" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExportLicense" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FCC" type="xs:boolean" />
+      <xs:element minOccurs="0" name="FCCDescribeRadioFrequency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FCCDeviceModel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FCCEntryNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FCCID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FCCPortOfEntry" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FCCTradeName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FDA" type="xs:boolean" />
+      <xs:element minOccurs="0" name="HarmonizedCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsDutiable" type="xs:boolean" />
+      <xs:element minOccurs="0" name="LTLClassId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LicenseExpireDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MadeInCountryCode" nillable="true" type="xs:string" />
+      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Ship" minOccurs="0" name="Manufacturer" nillable="true" type="q10:Contact_Ship" />
+      <xs:element minOccurs="0" name="MarksOrNumbers" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NAFTA" type="xs:boolean" />
+      <xs:element minOccurs="0" name="NMFCItem" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NMFCSub" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OnHoldImportBooksPerBox" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PackageNumber" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="PartNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:decimal" />
+      <xs:element minOccurs="0" name="QuantityUnitOfMeasure" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SKUOrItemOrUPC" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SenderIsProducer" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Textile" type="xs:boolean" />
+      <xs:element minOccurs="0" name="TextileInformation" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TotalWeight" type="xs:decimal" />
+      <xs:element minOccurs="0" name="UnitValue" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Ship_Commodity" nillable="true" type="tns:Ship_Commodity" />
+  <xs:complexType name="DangerousGoods_ShipResp">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Accessible" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="AdditionalDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AdditionalHandlingInformation" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AirportDeparture" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AirportDestination" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AllPackedInOne" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Authorization" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ChemicalRecord" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Class" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ContainsDangerousGoods" type="xs:boolean" />
+      <xs:element minOccurs="0" name="DGPackingType" nillable="true" type="tns:DGPackingType" />
+      <xs:element minOccurs="0" name="EmergencyContact" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EmergencyPhone" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HazardLabelRequired" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OverPacked" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PackagingContainerType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PackagingType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PackingGroup" nillable="true" type="tns:DGPackingGroup" />
+      <xs:element minOccurs="0" name="QValue" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Radioactive" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="RegulationLevelCode" nillable="true" type="tns:DGRegulationLevelCode" />
+      <xs:element minOccurs="0" name="RegulationSet" nillable="true" type="tns:DGRegulationSet" />
+      <xs:element minOccurs="0" name="SignatureDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SignatureName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SignaturePlace" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SignatureTitle" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubRiskClass" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TechnicalName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TransportType" nillable="true" type="tns:CargoTransportationType" />
+      <xs:element minOccurs="0" name="TunelRestriction" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="UN" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DangerousGoods_ShipResp" nillable="true" type="tns:DangerousGoods_ShipResp" />
+  <xs:simpleType name="DGPackingType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="OTHER" />
+      <xs:enumeration value="FIBERBOARDBOX" />
+      <xs:enumeration value="WOODBOX" />
+      <xs:enumeration value="PLASTICJERRICAN" />
+      <xs:enumeration value="PLASTICBOX" />
+      <xs:enumeration value="PLASTICDRUM" />
+      <xs:enumeration value="PLASTICPAIL" />
+      <xs:enumeration value="METALBOX" />
+      <xs:enumeration value="STEELDRUM" />
+      <xs:enumeration value="STEELJERRICAN" />
+      <xs:enumeration value="STEELBOX" />
+      <xs:enumeration value="STYROFOAMBOX" />
+      <xs:enumeration value="CYLINDER" />
+      <xs:enumeration value="ENVIROTAINER" />
+      <xs:enumeration value="PLYWOODBOX" />
+      <xs:enumeration value="PLYWOODDRUM" />
+      <xs:enumeration value="FIBERDRUM" />
+      <xs:enumeration value="CARTON" />
+      <xs:enumeration value="ALUMINUMDRUM" />
+      <xs:enumeration value="ALUMINUMCYLINDERS" />
+      <xs:enumeration value="ALUMINUMJERRICAN" />
+      <xs:enumeration value="ALUMINUMBOX" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DGPackingType" nillable="true" type="tns:DGPackingType" />
+  <xs:simpleType name="DGPackingGroup">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NONE" />
+      <xs:enumeration value="I" />
+      <xs:enumeration value="II" />
+      <xs:enumeration value="III" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DGPackingGroup" nillable="true" type="tns:DGPackingGroup" />
+  <xs:simpleType name="DGRegulationLevelCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="FullyRegulated" />
+      <xs:enumeration value="LimitedQuantity" />
+      <xs:enumeration value="ExceptedQuantity" />
+      <xs:enumeration value="LimitedRegulated" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DGRegulationLevelCode" nillable="true" type="tns:DGRegulationLevelCode" />
+  <xs:simpleType name="DGRegulationSet">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="CFR" />
+      <xs:enumeration value="TDG" />
+      <xs:enumeration value="IATA" />
+      <xs:enumeration value="ADR" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DGRegulationSet" nillable="true" type="tns:DGRegulationSet" />
+  <xs:simpleType name="CargoTransportationType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PassengerAndCargoAircraft" />
+      <xs:enumeration value="CargoAircraftOnly" />
+      <xs:enumeration value="Ground" />
+      <xs:enumeration value="Highway" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CargoTransportationType" nillable="true" type="tns:CargoTransportationType" />
+  <xs:complexType name="ArrayOfShip_Document">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Ship_Document" nillable="true" type="tns:Ship_Document" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfShip_Document" nillable="true" type="tns:ArrayOfShip_Document" />
+  <xs:complexType name="Ship_Document">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsDutiable" type="xs:boolean" />
+      <xs:element minOccurs="0" name="MadeInCountryCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UnitValue" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Ship_Document" nillable="true" type="tns:Ship_Document" />
+  <xs:complexType name="Shipment_OriginalShipmentInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ShipmentId" type="xs:int" />
+      <xs:element minOccurs="0" name="TrackingNumber" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Shipment_OriginalShipmentInfo" nillable="true" type="tns:Shipment_OriginalShipmentInfo" />
+  <xs:complexType name="ArrayOfCarrierShipResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CarrierShipResponse" nillable="true" type="tns:CarrierShipResponse" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCarrierShipResponse" nillable="true" type="tns:ArrayOfCarrierShipResponse" />
+  <xs:complexType name="ArrayOfCarrierDeletedShipmentResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CarrierDeletedShipmentResponse" nillable="true" type="tns:CarrierDeletedShipmentResponse" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCarrierDeletedShipmentResponse" nillable="true" type="tns:ArrayOfCarrierDeletedShipmentResponse" />
+  <xs:complexType name="CarrierDeletedShipmentResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AirwayBillNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OrderNumber" nillable="true" type="xs:string" />
+      <xs:element xmlns:q11="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PackageTrackingNumbers" nillable="true" type="q11:ArrayOfstring" />
+      <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Rate" minOccurs="0" name="Service" nillable="true" type="q12:RateService" />
+      <xs:element minOccurs="0" name="ShipDocuments" nillable="true" type="tns:ArrayOfShipDocument" />
+      <xs:element minOccurs="0" name="ShipId" type="xs:long" />
+      <xs:element minOccurs="0" name="TrackingNumber" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CarrierDeletedShipmentResponse" nillable="true" type="tns:CarrierDeletedShipmentResponse" />
+  <xs:complexType name="GetChangesResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="End" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Shipments" nillable="true" type="tns:ArrayOfCarrierShipResponse" />
+      <xs:element minOccurs="0" name="Start" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetChangesResponse" nillable="true" type="tns:GetChangesResponse" />
+  <xs:complexType name="GetChangesResponseV2">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="End" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Shipments" nillable="true" type="tns:ArrayOfGetChangesShipment" />
+      <xs:element minOccurs="0" name="Start" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetChangesResponseV2" nillable="true" type="tns:GetChangesResponseV2" />
+  <xs:complexType name="ArrayOfGetChangesShipment">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="GetChangesShipment" nillable="true" type="tns:GetChangesShipment" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfGetChangesShipment" nillable="true" type="tns:ArrayOfGetChangesShipment" />
+  <xs:complexType name="GetChangesShipment">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="OrderNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShipId" type="xs:int" />
+      <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="StatusTimestamp" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TrackingNumber" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetChangesShipment" nillable="true" type="tns:GetChangesShipment" />
+</xs:schema>

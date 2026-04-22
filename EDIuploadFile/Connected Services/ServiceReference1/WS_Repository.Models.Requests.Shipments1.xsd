@@ -1,0 +1,185 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Shipments" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Shipments" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Ship" />
+  <xs:complexType name="UpdateShipmentContainerRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CarrierId" type="xs:int" />
+      <xs:element minOccurs="0" name="CheckAllPackagesHaveSameContainer" type="xs:boolean" />
+      <xs:element name="ContainerID" nillable="true" type="xs:string" />
+      <xs:element name="FindByType" type="tns:FindByType" />
+      <xs:element name="LicencePlate" nillable="true" type="xs:string" />
+      <xs:element name="TrackingNumber" nillable="true" type="xs:string" />
+      <xs:element name="WS_Key" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UpdateShipmentContainerRequest" nillable="true" type="tns:UpdateShipmentContainerRequest" />
+  <xs:simpleType name="FindByType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ByLicencePlate" />
+      <xs:enumeration value="ByTrackingNumber" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="FindByType" nillable="true" type="tns:FindByType" />
+  <xs:complexType name="ImportShipmentRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Billing" nillable="true" type="tns:BillingOptions_Import" />
+      <xs:element minOccurs="0" name="CarrierId" type="xs:int" />
+      <xs:element minOccurs="0" name="CarrierName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ClientId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DeliveryDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ExternalClientID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="InboundShipmentLocationId" type="xs:int" />
+      <xs:element minOccurs="0" name="InboundShipmentLocationName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="InternationalOptions" nillable="true" type="tns:InternationalOptions_Import" />
+      <xs:element minOccurs="0" name="IsInboundShipment" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsReturn" type="xs:boolean" />
+      <xs:element minOccurs="0" name="LocationId" type="xs:int" />
+      <xs:element minOccurs="0" name="LocationName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OrderNumber" nillable="true" type="xs:string" />
+      <xs:element name="Packages" nillable="true" type="tns:ArrayOfPackage_ShipmentImport" />
+      <xs:element minOccurs="0" name="Price" nillable="true" type="tns:ImportShipmentCosts" />
+      <xs:element name="Recipient" nillable="true" type="tns:Contact_ShipmentImport" />
+      <xs:element name="Sender" nillable="true" type="tns:Contact_ShipmentImport" />
+      <xs:element minOccurs="0" name="ServiceCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShipDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ShipWithoutAPrinter" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ShipmentInstructions" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShipmentPONumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShipmentReference" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShipmentReference2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TrackingNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="WSKeyLevel" type="tns:ImportShipmentsWSKeyLevelType" />
+      <xs:element name="WS_Key" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ImportShipmentRequest" nillable="true" type="tns:ImportShipmentRequest" />
+  <xs:complexType name="BillingOptions_Import">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BillingAccount" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BillingAddress" nillable="true" type="tns:Contact_ShipmentImport" />
+      <xs:element minOccurs="0" name="BillingType" nillable="true" type="tns:BillingType_Import" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BillingOptions_Import" nillable="true" type="tns:BillingOptions_Import" />
+  <xs:complexType name="Contact_ShipmentImport">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Address1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Address2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Address3" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompanyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Id" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsResidential" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PersonName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PostalCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="State" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Telephone" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TelephoneExtension" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Contact_ShipmentImport" nillable="true" type="tns:Contact_ShipmentImport" />
+  <xs:simpleType name="BillingType_Import">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Prepaid">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Recipient">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ThirdParty">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="BillingType_Import" nillable="true" type="tns:BillingType_Import" />
+  <xs:complexType name="InternationalOptions_Import">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CustomsBillingOptions" nillable="true" type="tns:BillingOptions_Import" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="InternationalOptions_Import" nillable="true" type="tns:InternationalOptions_Import" />
+  <xs:complexType name="ArrayOfPackage_ShipmentImport">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Package_ShipmentImport" nillable="true" type="tns:Package_ShipmentImport" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPackage_ShipmentImport" nillable="true" type="tns:ArrayOfPackage_ShipmentImport" />
+  <xs:complexType name="Package_ShipmentImport">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Ship" minOccurs="0" name="DimensionType" type="q1:DimensionType" />
+      <xs:element minOccurs="0" name="FreightClassId" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Height" type="xs:decimal" />
+      <xs:element minOccurs="0" name="InsuranceAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="InsuranceCurrency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Length" type="xs:decimal" />
+      <xs:element minOccurs="0" name="NMFCItem" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NMFCSub" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PONumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Reference1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Reference2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TrackingNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Weight" type="xs:decimal" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Ship" minOccurs="0" name="WeightType" type="q2:WeightType" />
+      <xs:element minOccurs="0" name="Width" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Package_ShipmentImport" nillable="true" type="tns:Package_ShipmentImport" />
+  <xs:complexType name="ImportShipmentCosts">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="TotalClientFreight" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalClientFuelCost" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalClientSurcharges" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalClientTaxes" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ImportShipmentCosts" nillable="true" type="tns:ImportShipmentCosts" />
+  <xs:simpleType name="ImportShipmentsWSKeyLevelType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="User" />
+      <xs:enumeration value="Owner" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ImportShipmentsWSKeyLevelType" nillable="true" type="tns:ImportShipmentsWSKeyLevelType" />
+  <xs:complexType name="GetShipmentsTrackingStatusRequest">
+    <xs:sequence>
+      <xs:element name="DateRange" nillable="true" type="tns:GetShipmentsTrackingStatusDateRange" />
+      <xs:element name="FindByType" type="tns:FindShipmentByType" />
+      <xs:element name="SearchValue" nillable="true" type="xs:string" />
+      <xs:element name="WS_Key" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetShipmentsTrackingStatusRequest" nillable="true" type="tns:GetShipmentsTrackingStatusRequest" />
+  <xs:complexType name="GetShipmentsTrackingStatusDateRange">
+    <xs:sequence>
+      <xs:element name="DateEnd" type="xs:dateTime" />
+      <xs:element name="DateStart" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetShipmentsTrackingStatusDateRange" nillable="true" type="tns:GetShipmentsTrackingStatusDateRange" />
+  <xs:simpleType name="FindShipmentByType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ByPONumber" />
+      <xs:enumeration value="ByTrackingNumber" />
+      <xs:enumeration value="ByOrderNumber" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="FindShipmentByType" nillable="true" type="tns:FindShipmentByType" />
+</xs:schema>

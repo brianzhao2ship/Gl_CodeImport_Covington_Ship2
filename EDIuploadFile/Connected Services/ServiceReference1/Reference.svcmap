@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="7b91c494-553c-41f2-b181-39e1ea8b5b11" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" Protocol="mex" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ws1.wsdl" MetadataType="Wsdl" ID="0e480db9-34b2-4035-abba-f950cb95dc18" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="service1.wsdl" MetadataType="Wsdl" ID="c76072d0-6028-4e66-b799-6ef72472c679" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="ws1.xsd" MetadataType="Schema" ID="91274e64-a1f2-4f91-a353-e233418edf11" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="069418ae-e38c-40c5-a75d-ddd36fcb6c73" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Exceptions1.xsd" MetadataType="Schema" ID="f718c2bf-a886-4e52-b0d6-04b251120c0f" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.Authentication1.xsd" MetadataType="Schema" ID="d20dab93-9a87-4549-b971-8c16bcd4de88" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.Rate1.xsd" MetadataType="Schema" ID="5943c411-c422-4fb7-87a4-34091a098b6b" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Common1.xsd" MetadataType="Schema" ID="34f98f60-b9fb-49e2-8be5-df4f289eb5b8" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="Arrays1.xsd" MetadataType="Schema" ID="be1c97c9-2beb-49ff-a1c2-0fb496e4a6b1" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.Rate1.xsd" MetadataType="Schema" ID="c3834ef1-da2d-48fa-a05c-96a1e3652af7" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.Lockers1.xsd" MetadataType="Schema" ID="727fa242-854a-4a3b-acd4-8b2118e497ca" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.Carrier1.xsd" MetadataType="Schema" ID="e5848297-f7ca-41d7-8fac-ec376208dfdb" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.Carrier1.xsd" MetadataType="Schema" ID="bec6bc4e-376d-4709-a1f7-8919b222d2bb" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.Ship1.xsd" MetadataType="Schema" ID="0aaabd7f-3045-4739-bb93-ec1a6eedbf79" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.Ship1.xsd" MetadataType="Schema" ID="cbb39191-8127-4076-86e5-93fbbb8d279f" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.Location1.xsd" MetadataType="Schema" ID="e80b20bf-765d-4458-b169-81943e59d3d2" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.Hold1.xsd" MetadataType="Schema" ID="c7532c23-cb79-4db7-9b76-63d9aea3441a" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.Hold1.xsd" MetadataType="Schema" ID="c84ffa71-5934-463d-ba0e-a8c9bb9895a1" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.Edit1.xsd" MetadataType="Schema" ID="475bd858-e2e8-4443-8276-dd0c280e931c" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.Edit1.xsd" MetadataType="Schema" ID="6956165b-7303-428d-8254-c6e3d21ab6e7" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.Tracking1.xsd" MetadataType="Schema" ID="9318fe5d-e727-4021-a77b-49864bc110a8" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.Tracking1.xsd" MetadataType="Schema" ID="c7a527f3-7dab-4a81-af77-2cbdcf2681a1" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.Inbound1.xsd" MetadataType="Schema" ID="35350dc2-bc7d-4d98-82f4-67693e597f48" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.ConsolidationUnit1.xsd" MetadataType="Schema" ID="fb2d2383-1b4c-4af6-95be-5ecba37637ae" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.ConsolidationUnit1.xsd" MetadataType="Schema" ID="c97edec3-b11b-49c1-b8d3-2b8fbb547860" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.ClientDetails1.xsd" MetadataType="Schema" ID="dbe0b1a2-afc2-4390-a74c-c3b218a5d4cf" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.ClientDetails1.xsd" MetadataType="Schema" ID="2a80a691-9551-4466-9e84-97b59c1916ae" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.UserDetails1.xsd" MetadataType="Schema" ID="cd140dd0-f2f0-4e69-8f5a-429d21a5fa5c" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.UserDetails1.xsd" MetadataType="Schema" ID="965cfc7d-1c91-433f-8728-ae5618eb5188" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.Pickup1.xsd" MetadataType="Schema" ID="5fefc638-adfe-471a-982d-bd023f8ce1ae" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.Pickup1.xsd" MetadataType="Schema" ID="d613ca9d-042d-4ba6-b428-dd54c882d992" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.Close1.xsd" MetadataType="Schema" ID="10583cd6-a16f-4f3b-8ce6-85dad87a650d" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.Close1.xsd" MetadataType="Schema" ID="e6f83417-c0d7-44d1-a7ee-daa1aa776078" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.OrderAggregation1.xsd" MetadataType="Schema" ID="5b9383d5-92ca-4a4d-9da5-f836057aaeb3" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.OrderAggregation1.xsd" MetadataType="Schema" ID="22fd0567-b8c0-410b-aa43-92d2272b830a" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.OPS1.xsd" MetadataType="Schema" ID="54bb6617-67e9-46ef-950f-02197ebeb948" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.OPS1.xsd" MetadataType="Schema" ID="82c9ba22-ae70-4160-ada4-8c017958a688" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.Lists1.xsd" MetadataType="Schema" ID="52b3f8c2-6a25-4031-9183-482591b3f9ff" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.Lists1.xsd" MetadataType="Schema" ID="08737072-402f-4f7d-92fe-a3c493c38d94" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.Shipments1.xsd" MetadataType="Schema" ID="da07d288-70ba-4711-9578-56e1b2f98383" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.Shipments1.xsd" MetadataType="Schema" ID="256d670d-01da-4765-af78-a065a4443ca9" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.Lockers1.xsd" MetadataType="Schema" ID="baf919d5-7b53-4cdc-b3b6-c717b956a0cd" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Internal.Requests.xsd" MetadataType="Schema" ID="ce6bd0e2-72ac-48af-bc0c-c07989e3ad62" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.Return1.xsd" MetadataType="Schema" ID="056edceb-88db-410c-ab9d-394dd5060567" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.Return1.xsd" MetadataType="Schema" ID="eaa21a3e-3a7b-4c5c-923c-642d8eeecda9" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Requests.AddressBook1.xsd" MetadataType="Schema" ID="c47501f6-a66f-40b8-adf1-408487117614" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+    <MetadataFile FileName="WS_Repository.Models.Responses.AddressBook1.xsd" MetadataType="Schema" ID="c78f5dd9-377e-40a3-86a2-183582218fd3" SourceId="1" SourceUrl="https://ship.2ship.com/soap.svc/mex/mex/mex/mex" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

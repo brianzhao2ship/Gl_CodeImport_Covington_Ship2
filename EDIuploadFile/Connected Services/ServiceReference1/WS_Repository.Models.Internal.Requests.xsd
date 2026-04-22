@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Internal.Requests" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Internal.Requests" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="UserLocationsDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="HasClosingRightsToAllLocations" type="xs:boolean" />
+      <xs:element minOccurs="0" name="LinkToAllLocations" type="xs:boolean" />
+      <xs:element minOccurs="0" name="UserLocations" nillable="true" type="tns:ArrayOfUserLocationDetail" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserLocationsDetails" nillable="true" type="tns:UserLocationsDetails" />
+  <xs:complexType name="ArrayOfUserLocationDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UserLocationDetail" nillable="true" type="tns:UserLocationDetail" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUserLocationDetail" nillable="true" type="tns:ArrayOfUserLocationDetail" />
+  <xs:complexType name="UserLocationDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="HasClosingRights" type="xs:boolean" />
+      <xs:element minOccurs="0" name="LocationID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="LocationName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserLocationDetail" nillable="true" type="tns:UserLocationDetail" />
+</xs:schema>

@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Location" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Location" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="LocationReply">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Locations" nillable="true" type="tns:ArrayOfLocation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LocationReply" nillable="true" type="tns:LocationReply" />
+  <xs:complexType name="ArrayOfLocation">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Location" nillable="true" type="tns:Location" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLocation" nillable="true" type="tns:ArrayOfLocation" />
+  <xs:complexType name="Location">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Address" nillable="true" type="tns:LocationAddress" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="InboundCarriersAccepted" nillable="true" type="tns:ArrayOfCarrierToLocation" />
+      <xs:element minOccurs="0" name="LocationFees" nillable="true" type="tns:LocationFees" />
+      <xs:element minOccurs="0" name="LocationHubs" nillable="true" type="tns:LocationHubs" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RestrictInboundCarriers" type="xs:boolean" />
+      <xs:element minOccurs="0" name="UseForConsolidation" type="xs:boolean" />
+      <xs:element minOccurs="0" name="UseForCrossDock" type="xs:boolean" />
+      <xs:element minOccurs="0" name="UseForDeconsolidation" type="xs:boolean" />
+      <xs:element minOccurs="0" name="UseLocationFees" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Location" nillable="true" type="tns:Location" />
+  <xs:complexType name="LocationAddress">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Address1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Address2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Address3" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompanyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ContactName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsResidential" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PostalCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="State" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Telephone" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LocationAddress" nillable="true" type="tns:LocationAddress" />
+  <xs:complexType name="ArrayOfCarrierToLocation">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CarrierToLocation" nillable="true" type="tns:CarrierToLocation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCarrierToLocation" nillable="true" type="tns:ArrayOfCarrierToLocation" />
+  <xs:complexType name="CarrierToLocation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CarrierId" type="xs:int" />
+      <xs:element minOccurs="0" name="CarrierName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CarrierToLocation" nillable="true" type="tns:CarrierToLocation" />
+  <xs:complexType name="LocationFees">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ConsolidationFees" nillable="true" type="tns:LocationFee" />
+      <xs:element minOccurs="0" name="CrossDockFees" nillable="true" type="tns:LocationFee" />
+      <xs:element minOccurs="0" name="DeconsolidationFees" nillable="true" type="tns:LocationFee" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LocationFees" nillable="true" type="tns:LocationFees" />
+  <xs:complexType name="LocationFee">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CostByRanges" nillable="true" type="tns:ArrayOfCostByRange" />
+      <xs:element minOccurs="0" name="CostType" type="tns:CostType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LocationFee" nillable="true" type="tns:LocationFee" />
+  <xs:complexType name="ArrayOfCostByRange">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CostByRange" nillable="true" type="tns:CostByRange" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCostByRange" nillable="true" type="tns:ArrayOfCostByRange" />
+  <xs:complexType name="CostByRange">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="End" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Start" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Value" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CostByRange" nillable="true" type="tns:CostByRange" />
+  <xs:simpleType name="CostType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="FlatCost" />
+      <xs:enumeration value="PerPoundOrKg" />
+      <xs:enumeration value="Per100PoundOrKg" />
+      <xs:enumeration value="PerPiece" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CostType" nillable="true" type="tns:CostType" />
+  <xs:complexType name="LocationHubs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="HubCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HubName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LocationHubs" nillable="true" type="tns:LocationHubs" />
+</xs:schema>

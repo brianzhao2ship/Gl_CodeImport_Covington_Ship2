@@ -1,0 +1,41 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29102.190
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GLCodeImport", "EDIuploadFile\GLCodeImport.csproj", "{B39C9F47-D3C8-4038-AC04-D0F98713990F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Renci.SshNet", "Renci.SshNet\Renci.SshNet.csproj", "{2F5F8C90-0BD1-424F-997C-7BC6280919D1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B39C9F47-D3C8-4038-AC04-D0F98713990F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B39C9F47-D3C8-4038-AC04-D0F98713990F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B39C9F47-D3C8-4038-AC04-D0F98713990F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{B39C9F47-D3C8-4038-AC04-D0F98713990F}.Debug|x86.Build.0 = Debug|Any CPU
+		{B39C9F47-D3C8-4038-AC04-D0F98713990F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B39C9F47-D3C8-4038-AC04-D0F98713990F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B39C9F47-D3C8-4038-AC04-D0F98713990F}.Release|x86.ActiveCfg = Release|x86
+		{B39C9F47-D3C8-4038-AC04-D0F98713990F}.Release|x86.Build.0 = Release|x86
+		{2F5F8C90-0BD1-424F-997C-7BC6280919D1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2F5F8C90-0BD1-424F-997C-7BC6280919D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2F5F8C90-0BD1-424F-997C-7BC6280919D1}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{2F5F8C90-0BD1-424F-997C-7BC6280919D1}.Debug|x86.Build.0 = Debug|Any CPU
+		{2F5F8C90-0BD1-424F-997C-7BC6280919D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2F5F8C90-0BD1-424F-997C-7BC6280919D1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2F5F8C90-0BD1-424F-997C-7BC6280919D1}.Release|x86.ActiveCfg = Release|x86
+		{2F5F8C90-0BD1-424F-997C-7BC6280919D1}.Release|x86.Build.0 = Release|x86
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {EE35562B-B726-42AF-A290-11C8775C595F}
+	EndGlobalSection
+EndGlobal

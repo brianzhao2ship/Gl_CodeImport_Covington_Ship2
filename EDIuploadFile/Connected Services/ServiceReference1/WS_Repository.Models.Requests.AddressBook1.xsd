@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.AddressBook" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.AddressBook" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Common" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Ship" />
+  <xs:complexType name="AddRecipientsRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AddRecipientAsGlobal" type="xs:boolean" />
+      <xs:element name="RecipientsList" nillable="true" type="tns:ArrayOfRecipientToAdd" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Common" minOccurs="0" name="WSKeyLevel" type="q1:WSKeyLevelType" />
+      <xs:element name="WS_Key" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AddRecipientsRequest" nillable="true" type="tns:AddRecipientsRequest" />
+  <xs:complexType name="ArrayOfRecipientToAdd">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RecipientToAdd" nillable="true" type="tns:RecipientToAdd" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRecipientToAdd" nillable="true" type="tns:ArrayOfRecipientToAdd" />
+  <xs:complexType name="RecipientToAdd">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Address1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Address2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Address3" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AddressLocation" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CarrierAccounts" nillable="true" type="tns:ArrayOfRecipientCarrierAccount" />
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Company" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Contact" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Extension" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Fax" nillable="true" type="xs:string" />
+      <xs:element name="ID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Instructions" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsResidential" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Postal" nillable="true" type="xs:string" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Ship" minOccurs="0" name="PreferredBillingType" nillable="true" type="q2:BillingType" />
+      <xs:element minOccurs="0" name="PreferredCarrier" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="PreferredCustomerPricingCalculationType" nillable="true" type="tns:CustomerMarkupType_AddressBook" />
+      <xs:element minOccurs="0" name="PreferredCustomerPricingValue" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PreferredDepartmentCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PreferredDepartmentName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PreferredServiceCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProvinceOrState" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RecipientLogoBase64String" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RecipientType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShipmentInstructions" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Tel" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RecipientToAdd" nillable="true" type="tns:RecipientToAdd" />
+  <xs:complexType name="ArrayOfRecipientCarrierAccount">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RecipientCarrierAccount" nillable="true" type="tns:RecipientCarrierAccount" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRecipientCarrierAccount" nillable="true" type="tns:ArrayOfRecipientCarrierAccount" />
+  <xs:complexType name="RecipientCarrierAccount">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AccountType" nillable="true" type="tns:AccountBillingType" />
+      <xs:element minOccurs="0" name="BillingAddress" nillable="true" type="tns:RecipientCarrierAccountBillingAddress" />
+      <xs:element minOccurs="0" name="CarrierId" type="xs:int" />
+      <xs:element minOccurs="0" name="DifferentBillingAddressThanRecipientAddress" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RecipientCarrierAccount" nillable="true" type="tns:RecipientCarrierAccount" />
+  <xs:simpleType name="AccountBillingType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Recipient" />
+      <xs:enumeration value="ThirdParty" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="AccountBillingType" nillable="true" type="tns:AccountBillingType" />
+  <xs:complexType name="RecipientCarrierAccountBillingAddress">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Address1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Address2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Company" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Contact" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Fax" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsResidential" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Postal" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProvinceOrState" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TaxID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Tel" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RecipientCarrierAccountBillingAddress" nillable="true" type="tns:RecipientCarrierAccountBillingAddress" />
+  <xs:simpleType name="CustomerMarkupType_AddressBook">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="MarkupPercentage" />
+      <xs:enumeration value="DiscountPercentage" />
+      <xs:enumeration value="FlatAmount" />
+      <xs:enumeration value="PerPoundFlatAmount" />
+      <xs:enumeration value="FlatTotalAmount" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CustomerMarkupType_AddressBook" nillable="true" type="tns:CustomerMarkupType_AddressBook" />
+</xs:schema>

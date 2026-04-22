@@ -1,0 +1,325 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Rate" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Rate" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Rate" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="ArrayOfCarrierRate">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CarrierRate" nillable="true" type="tns:CarrierRate" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCarrierRate" nillable="true" type="tns:ArrayOfCarrierRate" />
+  <xs:complexType name="CarrierRate">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Carrier" nillable="true" type="tns:Carrier" />
+      <xs:element minOccurs="0" name="DropOffLocations" nillable="true" type="tns:ArrayOfDropOffLocation" />
+      <xs:element minOccurs="0" name="DutiesAndTaxesCost" nillable="true" type="tns:DutiesAndTaxesCost" />
+      <xs:element minOccurs="0" name="ExchangeRate" nillable="true" type="tns:ExchangeRate" />
+      <xs:element minOccurs="0" name="RatedPackages" nillable="true" type="tns:ArrayOfRatedPackage" />
+      <xs:element minOccurs="0" name="Services" nillable="true" type="tns:ArrayOfRateService" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CarrierRate" nillable="true" type="tns:CarrierRate" />
+  <xs:complexType name="Carrier">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BillingAccount" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SCAC" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Type" type="tns:CarrierType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Carrier" nillable="true" type="tns:Carrier" />
+  <xs:simpleType name="CarrierType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="SmallPack" />
+      <xs:enumeration value="LTL" />
+      <xs:enumeration value="SD" />
+      <xs:enumeration value="AirFreight" />
+      <xs:enumeration value="OceanFreight" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CarrierType" nillable="true" type="tns:CarrierType" />
+  <xs:complexType name="ArrayOfDropOffLocation">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DropOffLocation" nillable="true" type="tns:DropOffLocation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDropOffLocation" nillable="true" type="tns:ArrayOfDropOffLocation" />
+  <xs:complexType name="DropOffLocation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Address" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Distance" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HasQRCodeLabelPrinting" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Id" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsAutomatedParcelMachine" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Latitude" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Location" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LocationType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LocationTypeDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Longitude" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Observations" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Postal" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="State" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DropOffLocation" nillable="true" type="tns:DropOffLocation" />
+  <xs:complexType name="DutiesAndTaxesCost">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cost" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DutiesAndTaxesCost" nillable="true" type="tns:DutiesAndTaxesCost" />
+  <xs:complexType name="ExchangeRate">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="FromCurrency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ToCurrency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" type="xs:double" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ExchangeRate" nillable="true" type="tns:ExchangeRate" />
+  <xs:complexType name="ArrayOfRatedPackage">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RatedPackage" nillable="true" type="tns:RatedPackage" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRatedPackage" nillable="true" type="tns:ArrayOfRatedPackage" />
+  <xs:complexType name="RatedPackage">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Rate" base="q1:Package_Rate">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CommoditiesAssignment" nillable="true" type="tns:ArrayOfCommodityAssignment" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="RatedPackage" nillable="true" type="tns:RatedPackage" />
+  <xs:complexType name="ArrayOfCommodityAssignment">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CommodityAssignment" nillable="true" type="tns:CommodityAssignment" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCommodityAssignment" nillable="true" type="tns:ArrayOfCommodityAssignment" />
+  <xs:complexType name="CommodityAssignment">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Quantity" type="xs:decimal" />
+      <xs:element minOccurs="0" name="SKU" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CommodityAssignment" nillable="true" type="tns:CommodityAssignment" />
+  <xs:complexType name="ArrayOfRateService">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RateService" nillable="true" type="tns:RateService" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRateService" nillable="true" type="tns:ArrayOfRateService" />
+  <xs:complexType name="RateService">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AverageListPrice" type="xs:decimal" />
+      <xs:element minOccurs="0" name="CarrierId" type="xs:int" />
+      <xs:element minOccurs="0" name="CarrierName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ClientPrice" nillable="true" type="tns:Price" />
+      <xs:element minOccurs="0" name="CustomerPrice" nillable="true" type="tns:Price" />
+      <xs:element minOccurs="0" name="DeliveryDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DestinationRateZone" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ERROR" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ListPrice" nillable="true" type="tns:Price" />
+      <xs:element minOccurs="0" name="OriginRateZone" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SCAC" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Service" nillable="true" type="tns:CarrierService" />
+      <xs:element minOccurs="0" name="TransitDays" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RateService" nillable="true" type="tns:RateService" />
+  <xs:complexType name="Price">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BilledWeight" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DimensionalWeight" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Freight" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Fuel" nillable="true" type="tns:Fuel" />
+      <xs:element minOccurs="0" name="OnlinePaymentFee" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PackagePrices" nillable="true" type="tns:ArrayOfPackagePrice" />
+      <xs:element minOccurs="0" name="PickupFee" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Surcharges" nillable="true" type="tns:ArrayOfSurcharge" />
+      <xs:element minOccurs="0" name="Taxes" nillable="true" type="tns:ArrayOfTax" />
+      <xs:element minOccurs="0" name="Total" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalPriceInSelectedCurrency" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalSurcharges" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalTaxes" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TransactionFee" type="xs:decimal" />
+      <xs:element minOccurs="0" name="WeightType" type="tns:WeightType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Price" nillable="true" type="tns:Price" />
+  <xs:complexType name="Fuel">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Cost">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Percentage" type="xs:decimal" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Fuel" nillable="true" type="tns:Fuel" />
+  <xs:complexType name="Cost">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Cost" nillable="true" type="tns:Cost" />
+  <xs:complexType name="ArrayOfPackagePrice">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PackagePrice" nillable="true" type="tns:PackagePrice" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPackagePrice" nillable="true" type="tns:ArrayOfPackagePrice" />
+  <xs:complexType name="PackagePrice">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BilledWeight" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DimensionalWeight" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Freight" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Fuel" nillable="true" type="tns:Fuel" />
+      <xs:element minOccurs="0" name="OnlinePaymentFee" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PickupFee" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Surcharges" nillable="true" type="tns:ArrayOfSurcharge" />
+      <xs:element minOccurs="0" name="Taxes" nillable="true" type="tns:ArrayOfTax" />
+      <xs:element minOccurs="0" name="Total" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalSurcharges" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalTaxes" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TransactionFee" type="xs:decimal" />
+      <xs:element minOccurs="0" name="WeightType" type="tns:WeightType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PackagePrice" nillable="true" type="tns:PackagePrice" />
+  <xs:complexType name="ArrayOfSurcharge">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Surcharge" nillable="true" type="tns:Surcharge" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSurcharge" nillable="true" type="tns:ArrayOfSurcharge" />
+  <xs:complexType name="Surcharge">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Cost">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AffectsFuel" type="xs:boolean" />
+          <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Surcharge" nillable="true" type="tns:Surcharge" />
+  <xs:complexType name="ArrayOfTax">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Tax" nillable="true" type="tns:Tax" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTax" nillable="true" type="tns:ArrayOfTax" />
+  <xs:complexType name="Tax">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Cost">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Percentage" type="xs:decimal" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="Tax" nillable="true" type="tns:Tax" />
+  <xs:simpleType name="WeightType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Pounds" />
+      <xs:enumeration value="Kilograms" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="WeightType" nillable="true" type="tns:WeightType" />
+  <xs:complexType name="CarrierService">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DeliveryPerformanceOnTimePercentage" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DeliveryServiceGroups" nillable="true" type="tns:ArrayOfDeliveryGroup" />
+      <xs:element minOccurs="0" name="GroupsShipmentOptions" nillable="true" type="tns:ArrayOfServiceGroupShipmentOption" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PerformanceScore" type="xs:decimal" />
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceGroups" nillable="true" type="q2:ArrayOfint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CarrierService" nillable="true" type="tns:CarrierService" />
+  <xs:complexType name="ArrayOfDeliveryGroup">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DeliveryGroup" nillable="true" type="tns:DeliveryGroup" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDeliveryGroup" nillable="true" type="tns:ArrayOfDeliveryGroup" />
+  <xs:complexType name="DeliveryGroup">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="GroupCutOffDay" type="xs:int" />
+      <xs:element minOccurs="0" name="GroupCutOffDayIsSpecified" type="xs:boolean" />
+      <xs:element minOccurs="0" name="GroupCutOffTime" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="GroupId" type="xs:int" />
+      <xs:element minOccurs="0" name="GroupName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DeliveryGroup" nillable="true" type="tns:DeliveryGroup" />
+  <xs:complexType name="ArrayOfServiceGroupShipmentOption">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ServiceGroupShipmentOption" nillable="true" type="tns:ServiceGroupShipmentOption" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfServiceGroupShipmentOption" nillable="true" type="tns:ArrayOfServiceGroupShipmentOption" />
+  <xs:complexType name="ServiceGroupShipmentOption">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServiceGroupShipmentOption" nillable="true" type="tns:ServiceGroupShipmentOption" />
+  <xs:complexType name="ArrayOfCarrierRateSummary">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CarrierRateSummary" nillable="true" type="tns:CarrierRateSummary" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCarrierRateSummary" nillable="true" type="tns:ArrayOfCarrierRateSummary" />
+  <xs:complexType name="CarrierRateSummary">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CarrierId" type="xs:int" />
+      <xs:element minOccurs="0" name="CarrierName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Services" nillable="true" type="tns:ArrayOfRateServiceSummary" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CarrierRateSummary" nillable="true" type="tns:CarrierRateSummary" />
+  <xs:complexType name="ArrayOfRateServiceSummary">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RateServiceSummary" nillable="true" type="tns:RateServiceSummary" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRateServiceSummary" nillable="true" type="tns:ArrayOfRateServiceSummary" />
+  <xs:complexType name="RateServiceSummary">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountCurrency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DeliveryDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="DeliveryServiceGroups" nillable="true" type="tns:ArrayOfDeliveryGroup" />
+      <xs:element minOccurs="0" name="ERROR" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExchangeRateValue" type="xs:decimal" />
+      <xs:element minOccurs="0" name="GroupsShipmentOptions" nillable="true" type="tns:ArrayOfServiceGroupShipmentOption" />
+      <xs:element minOccurs="0" name="PerformanceScore" type="xs:decimal" />
+      <xs:element minOccurs="0" name="SelectedCurrency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TotalClientPriceInSelectedCurrency" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalCustomerPriceInSelectedCurrency" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalListPriceInSelectedCurrency" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TransitDays" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RateServiceSummary" nillable="true" type="tns:RateServiceSummary" />
+</xs:schema>

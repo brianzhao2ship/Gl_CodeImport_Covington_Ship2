@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.UserDetails" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.UserDetails" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Carrier" />
+  <xs:complexType name="UserDetailsResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AllUserLocations" nillable="true" type="tns:ArrayOfUserDetailsLocation" />
+      <xs:element minOccurs="0" name="ClientId" type="xs:int" />
+      <xs:element minOccurs="0" name="ClientName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DefaultSender" nillable="true" type="tns:DefaultSender" />
+      <xs:element minOccurs="0" name="HasHeavyWeightCarriers" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserDetailsResponse" nillable="true" type="tns:UserDetailsResponse" />
+  <xs:complexType name="ArrayOfUserDetailsLocation">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UserDetailsLocation" nillable="true" type="tns:UserDetailsLocation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfUserDetailsLocation" nillable="true" type="tns:ArrayOfUserDetailsLocation" />
+  <xs:complexType name="UserDetailsLocation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Address" nillable="true" type="tns:LocationAddress" />
+      <xs:element minOccurs="0" name="Carriers" nillable="true" type="tns:ArrayOfLocationCarrier" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UserDetailsLocation" nillable="true" type="tns:UserDetailsLocation" />
+  <xs:complexType name="LocationAddress">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Address1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Address2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Company" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Contact" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Postal" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="State" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Tel" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LocationAddress" nillable="true" type="tns:LocationAddress" />
+  <xs:complexType name="ArrayOfLocationCarrier">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LocationCarrier" nillable="true" type="tns:LocationCarrier" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLocationCarrier" nillable="true" type="tns:ArrayOfLocationCarrier" />
+  <xs:complexType name="LocationCarrier">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Carrier" minOccurs="0" name="Type" type="q1:CarrierType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LocationCarrier" nillable="true" type="tns:LocationCarrier" />
+  <xs:complexType name="DefaultSender">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Address1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Address2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Address3" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Company" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Contact" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LocationId" type="xs:int" />
+      <xs:element minOccurs="0" name="Postal" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="State" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Tel" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DefaultSender" nillable="true" type="tns:DefaultSender" />
+</xs:schema>

@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Tracking" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Tracking" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="TrackingResponse">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="AggregatedOrdersNumbers" nillable="true" type="q1:ArrayOfstring" />
+      <xs:element minOccurs="0" name="DeliveryDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="EstimatedDeliveryDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="EstimatedDeliveryDateAtShip" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Events" nillable="true" type="tns:ArrayOfTrackingEvents" />
+      <xs:element minOccurs="0" name="OrderNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShipmentId" type="xs:int" />
+      <xs:element minOccurs="0" name="ShipmentPONumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShipmentReference" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SignatureBase64String" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SignedBy" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TrackingNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TrackingStatus" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TrackingStatusCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TrackingStatusDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="WebhookType" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TrackingResponse" nillable="true" type="tns:TrackingResponse" />
+  <xs:complexType name="ArrayOfTrackingEvents">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TrackingEvents" nillable="true" type="tns:TrackingEvents" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTrackingEvents" nillable="true" type="tns:ArrayOfTrackingEvents" />
+  <xs:complexType name="TrackingEvents">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ScanDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ScanLocationInfo" nillable="true" type="tns:TrackingScanLocation" />
+      <xs:element minOccurs="0" name="Status" type="tns:TrackingStatusType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TrackingEvents" nillable="true" type="tns:TrackingEvents" />
+  <xs:complexType name="TrackingScanLocation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PostalCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Province" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TrackingScanLocation" nillable="true" type="tns:TrackingScanLocation" />
+  <xs:simpleType name="TrackingStatusType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PickedUp" />
+      <xs:enumeration value="InTransit" />
+      <xs:enumeration value="DeliveryException" />
+      <xs:enumeration value="ReturnToShipper" />
+      <xs:enumeration value="Delivered" />
+      <xs:enumeration value="Canceled" />
+      <xs:enumeration value="OutForDelivery" />
+      <xs:enumeration value="NoTrackingInfo" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="TrackingStatusType" nillable="true" type="tns:TrackingStatusType" />
+  <xs:complexType name="UpdateTrackingResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Error" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Success" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UpdateTrackingResponse" nillable="true" type="tns:UpdateTrackingResponse" />
+</xs:schema>

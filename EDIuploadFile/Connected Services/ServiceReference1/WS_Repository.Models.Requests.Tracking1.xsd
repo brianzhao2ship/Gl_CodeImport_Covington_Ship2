@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Tracking" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.Tracking" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Common" />
+  <xs:complexType name="TrackingRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CarrierId" type="xs:int" />
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FindBy" type="tns:FindShipmentByType_Tracking" />
+      <xs:element minOccurs="0" name="OrderNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ShipmentID" type="xs:int" />
+      <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TrackingNumber" nillable="true" type="xs:string" />
+      <xs:element name="WS_Key" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TrackingRequest" nillable="true" type="tns:TrackingRequest" />
+  <xs:simpleType name="FindShipmentByType_Tracking">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ByTrackingNumber" />
+      <xs:enumeration value="ByOrderNumber" />
+      <xs:enumeration value="ByShipmentID" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="FindShipmentByType_Tracking" nillable="true" type="tns:FindShipmentByType_Tracking" />
+  <xs:complexType name="UpdateTrackingRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CarrierId" type="xs:int" />
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="TrackingInfo" nillable="true" type="tns:TrackingUpdateInfo" />
+      <xs:element name="TrackingNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UpdateTrackingInfoShipmentLevel" type="xs:boolean" />
+      <xs:element minOccurs="0" name="WSKeyLevel" type="tns:UpdateTrackingLoginType" />
+      <xs:element name="WS_Key" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UpdateTrackingRequest" nillable="true" type="tns:UpdateTrackingRequest" />
+  <xs:complexType name="TrackingUpdateInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DeliveryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="EstimatedDeliveryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Event" nillable="true" type="tns:UpdateTrackingEvent" />
+      <xs:element minOccurs="0" name="PerformanceState" type="tns:PerformanceState" />
+      <xs:element minOccurs="0" name="ProofOfDeliveryDocuments" nillable="true" type="tns:ArrayOfProofOfDeliveryDocument" />
+      <xs:element minOccurs="0" name="SignatureBase64String" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SignedBy" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TrackingUpdateInfo" nillable="true" type="tns:TrackingUpdateInfo" />
+  <xs:complexType name="UpdateTrackingEvent">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Common" minOccurs="0" name="AlternateLanguageCode" nillable="true" type="q1:LanguageType" />
+      <xs:element minOccurs="0" name="AlternateLanguageDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ScanCity" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ScanCountry" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ScanDateTime" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ScanLatitude" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ScanLongitude" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ScanPostal" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ScanState" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Status" type="tns:UpdateTrackingStatusType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="UpdateTrackingEvent" nillable="true" type="tns:UpdateTrackingEvent" />
+  <xs:simpleType name="UpdateTrackingStatusType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PickedUp" />
+      <xs:enumeration value="InTransit" />
+      <xs:enumeration value="DeliveryException" />
+      <xs:enumeration value="ReturnToShipper" />
+      <xs:enumeration value="Delivered" />
+      <xs:enumeration value="Canceled" />
+      <xs:enumeration value="OutForDelivery" />
+      <xs:enumeration value="NoTrackingInfo" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="UpdateTrackingStatusType" nillable="true" type="tns:UpdateTrackingStatusType" />
+  <xs:simpleType name="PerformanceState">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="AutoCalculate" />
+      <xs:enumeration value="OnTime" />
+      <xs:enumeration value="Late" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="PerformanceState" nillable="true" type="tns:PerformanceState" />
+  <xs:complexType name="ArrayOfProofOfDeliveryDocument">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ProofOfDeliveryDocument" nillable="true" type="tns:ProofOfDeliveryDocument" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfProofOfDeliveryDocument" nillable="true" type="tns:ArrayOfProofOfDeliveryDocument" />
+  <xs:complexType name="ProofOfDeliveryDocument">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DocumentBase64String" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DocumentType" type="tns:ProofOfDeliveryDocumentType" />
+      <xs:element minOccurs="0" name="DocumentUrl" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ProofOfDeliveryDocument" nillable="true" type="tns:ProofOfDeliveryDocument" />
+  <xs:simpleType name="ProofOfDeliveryDocumentType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PDF" />
+      <xs:enumeration value="Image" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ProofOfDeliveryDocumentType" nillable="true" type="tns:ProofOfDeliveryDocumentType" />
+  <xs:simpleType name="UpdateTrackingLoginType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Carrier" />
+      <xs:enumeration value="User" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="UpdateTrackingLoginType" nillable="true" type="tns:UpdateTrackingLoginType" />
+</xs:schema>

@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Close" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Responses.Close" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="CloseResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ManifestId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloseResponse" nillable="true" type="tns:CloseResponse" />
+  <xs:complexType name="GetCloseManifestsResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CloseManifestDocuments" nillable="true" type="tns:ArrayOfCloseManifestDocument" />
+      <xs:element minOccurs="0" name="ManifestStatus" type="tns:ManifestStatusType" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetCloseManifestsResponse" nillable="true" type="tns:GetCloseManifestsResponse" />
+  <xs:complexType name="ArrayOfCloseManifestDocument">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CloseManifestDocument" nillable="true" type="tns:CloseManifestDocument" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCloseManifestDocument" nillable="true" type="tns:ArrayOfCloseManifestDocument" />
+  <xs:complexType name="CloseManifestDocument">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DocumentBase64String" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DocumentName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Encoding" type="tns:CloseManifestDocumentEncodingType" />
+      <xs:element minOccurs="0" name="Href" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Type" type="tns:CloseManifestDocumentType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CloseManifestDocument" nillable="true" type="tns:CloseManifestDocument" />
+  <xs:simpleType name="CloseManifestDocumentEncodingType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PDF" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CloseManifestDocumentEncodingType" nillable="true" type="tns:CloseManifestDocumentEncodingType" />
+  <xs:simpleType name="CloseManifestDocumentType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="CarrierManifest" />
+      <xs:enumeration value="CloseReport" />
+      <xs:enumeration value="SummaryReport" />
+      <xs:enumeration value="DriverManifest" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CloseManifestDocumentType" nillable="true" type="tns:CloseManifestDocumentType" />
+  <xs:simpleType name="ManifestStatusType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Running" />
+      <xs:enumeration value="Error" />
+      <xs:enumeration value="Success" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ManifestStatusType" nillable="true" type="tns:ManifestStatusType" />
+</xs:schema>

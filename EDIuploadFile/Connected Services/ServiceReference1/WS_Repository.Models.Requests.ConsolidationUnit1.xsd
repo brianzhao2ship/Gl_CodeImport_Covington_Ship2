@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.ConsolidationUnit" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WS_Repository.Models.Requests.ConsolidationUnit" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="GetAllCURequest">
+    <xs:sequence>
+      <xs:element name="WS_Key" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetAllCURequest" nillable="true" type="tns:GetAllCURequest" />
+  <xs:complexType name="CreateConsolidationUnitRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Broker" nillable="true" type="tns:CU_Contact" />
+      <xs:element minOccurs="0" name="DeconsolidationAddress" nillable="true" type="tns:CU_Contact" />
+      <xs:element minOccurs="0" name="DeconsolidationRateShipLocationId" type="xs:int" />
+      <xs:element minOccurs="0" name="DistributionDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Exporter" nillable="true" type="tns:CU_Contact" />
+      <xs:element minOccurs="0" name="FedExConsolidationType" type="tns:FedExConsolidationType" />
+      <xs:element minOccurs="0" name="FedExFacilityLocationId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Importer" nillable="true" type="tns:CU_Contact" />
+      <xs:element minOccurs="0" name="Invoice" nillable="true" type="tns:CustomsInvoice" />
+      <xs:element minOccurs="0" name="IsFedExConsolidationUnit" type="xs:boolean" />
+      <xs:element minOccurs="0" name="LocationUnit" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PreferredCarrierId" type="xs:int" />
+      <xs:element minOccurs="0" name="PreferredServiceCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Sender" nillable="true" type="tns:CU_Contact" />
+      <xs:element minOccurs="0" name="SoldTo" nillable="true" type="tns:CU_Contact" />
+      <xs:element name="WS_Key" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CreateConsolidationUnitRequest" nillable="true" type="tns:CreateConsolidationUnitRequest" />
+  <xs:complexType name="CU_Contact">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Address1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Address2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="City" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CompanyName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Country" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PersonName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PostalCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="State" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Telephone" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CU_Contact" nillable="true" type="tns:CU_Contact" />
+  <xs:simpleType name="FedExConsolidationType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PriorityDistribution" />
+      <xs:enumeration value="EconomyDistribution" />
+      <xs:enumeration value="FreightDistribution" />
+      <xs:enumeration value="TransportDistribution" />
+      <xs:enumeration value="GroundDistribution" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="FedExConsolidationType" nillable="true" type="tns:FedExConsolidationType" />
+  <xs:complexType name="CustomsInvoice">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CustomsInvoice" nillable="true" type="tns:CustomsInvoice" />
+  <xs:complexType name="GetConsolidationUnitShipmentRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ConsolidationUnitId" type="xs:int" />
+      <xs:element name="WS_Key" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetConsolidationUnitShipmentRequest" nillable="true" type="tns:GetConsolidationUnitShipmentRequest" />
+  <xs:complexType name="GetConsolidationUnitSkidsCountRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ConsolidationUnitId" type="xs:int" />
+      <xs:element name="WS_Key" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="GetConsolidationUnitSkidsCountRequest" nillable="true" type="tns:GetConsolidationUnitSkidsCountRequest" />
+  <xs:complexType name="IncreaseConsolidationUnitSkidsCountRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ConsolidationUnitId" type="xs:int" />
+      <xs:element minOccurs="0" name="NumberOfSkidsToAdd" type="xs:int" />
+      <xs:element name="WS_Key" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="IncreaseConsolidationUnitSkidsCountRequest" nillable="true" type="tns:IncreaseConsolidationUnitSkidsCountRequest" />
+  <xs:complexType name="ShipConsolidationUnitRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ConsolidationUnitId" type="xs:int" />
+      <xs:element minOccurs="0" name="RetrieveBase64StringDocuments" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ShipDetails" nillable="true" type="tns:CUShipDetails" />
+      <xs:element name="WS_Key" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ShipConsolidationUnitRequest" nillable="true" type="tns:ShipConsolidationUnitRequest" />
+  <xs:complexType name="CUShipDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CarrierId" type="xs:int" />
+      <xs:element minOccurs="0" name="ServiceCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CUShipDetails" nillable="true" type="tns:CUShipDetails" />
+</xs:schema>

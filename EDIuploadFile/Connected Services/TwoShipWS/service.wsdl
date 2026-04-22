@@ -1,0 +1,663 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:i0="http://ship.2ship.com/soap.svc/ws" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="TwoShipService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:Policy wsu:Id="Secured2ShipWSBinding_I2ShipService_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <sp:TransportBinding xmlns:sp="http://schemas.xmlsoap.org/ws/2005/07/securitypolicy">
+          <wsp:Policy>
+            <sp:TransportToken>
+              <wsp:Policy>
+                <sp:HttpsToken RequireClientCertificate="false" />
+              </wsp:Policy>
+            </sp:TransportToken>
+            <sp:AlgorithmSuite>
+              <wsp:Policy>
+                <sp:Basic256 />
+              </wsp:Policy>
+            </sp:AlgorithmSuite>
+            <sp:Layout>
+              <wsp:Policy>
+                <sp:Strict />
+              </wsp:Policy>
+            </sp:Layout>
+          </wsp:Policy>
+        </sp:TransportBinding>
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:import namespace="http://ship.2ship.com/soap.svc/ws" location="" />
+  <wsdl:types />
+  <wsdl:binding name="Secured2ShipWSBinding_I2ShipService" type="i0:I2ShipService">
+    <wsp:PolicyReference URI="#Secured2ShipWSBinding_I2ShipService_policy" />
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Authenticate">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/Authenticate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetAuthentications">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetAuthentications" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="RateAllCarriers">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/RateAllCarriers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="RateSummaryAllCarriers">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/RateSummaryAllCarriers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetCarriers">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetCarriers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="Ship">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/Ship" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetServiceGroups">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetServiceGroups" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetCarrierInfo">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetCarrierInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllLocations">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetAllLocations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetShipments">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetShipments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetDeletedShipments">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetDeletedShipments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="Hold">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/Hold" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetEditURL">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetEditURL" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="Tracking">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/Tracking" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AddInboundShipment">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddInboundShipment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteShipment">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteShipment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllOpenedConsolidationUnits">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetAllOpenedConsolidationUnits" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CreateConsolidationUnit">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/CreateConsolidationUnit" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetConsolidationUnitShipment">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetConsolidationUnitShipment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetClientDetails">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetClientDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserDetails">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetUserDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetChanges">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChanges" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetChangesV1_1">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangesV1_1" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetChangesV2">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangesV2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetChangesV2_1">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangesV2_1" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetChangedShipmentsByIds">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetChangedShipmentsByIds" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteOnHoldOrder">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteOnHoldOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetConsolidationUnitSkidsCount">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetConsolidationUnitSkidsCount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="IncreaseConsolidationUnitSkidsCount">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/IncreaseConsolidationUnitSkidsCount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CreatePickupRequest">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/CreatePickupRequest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CancelPickupRequest">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/CancelPickupRequest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="Close">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/Close" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetCloseManifests">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetCloseManifests" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AggregateOrders">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/AggregateOrders" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ShipOnHoldOrder">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/ShipOnHoldOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrdersStatus">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetOrdersStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AddInternalPickupScan">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddInternalPickupScan" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AddDepartments">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddDepartments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteDepartments">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteDepartments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AddGLDepartments">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddGLDepartments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteGLDepartments">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteGLDepartments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrderDetails">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetOrderDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteOrdersInAggregation">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteOrdersInAggregation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateShipmentContainer">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/UpdateShipmentContainer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ShipConsolidationUnit">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/ShipConsolidationUnit" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ListOnHoldOrders">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/ListOnHoldOrders" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateTracking">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/UpdateTracking" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetLockersAndLocations">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/GetLockersAndLocations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AddOrUpdateCommodity">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/AddOrUpdateCommodity" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCommodity">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteCommodity" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAllCommodities">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/DeleteAllCommodities" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateOrder">
+      <soap:operation soapAction="http://ship.2ship.com/soap.svc/ws/I2ShipService/UpdateOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="MessagesFault">
+        <soap:fault use="literal" name="MessagesFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="TwoShipService">
+    <wsdl:port name="Secured2ShipWSBinding_I2ShipService" binding="tns:Secured2ShipWSBinding_I2ShipService">
+      <soap:address location="https://ship.2ship.com/SOAP.svc/ws" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
